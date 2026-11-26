@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://metalistexpert.com/</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/metalist.png</image:loc>
+      <image:caption>Metalist Materials Engineering Logo</image:caption>
+      <image:title>Metalist - Materials Engineering Excellence</image:title>
+    </image:image>
+  </url>
+
+  <!-- Service Pages -->
+  <url>
+    <loc>https://metalistexpert.com/services/failure-analysis.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/94cszcasjwn5.webp</image:loc>
+      <image:caption>Failure Analysis Equipment and Testing</image:caption>
+      <image:title>Professional Failure Analysis Services</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/services/design-simulation.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/jinu9h0falt7.webp</image:loc>
+      <image:caption>Casting Design and Simulation Process</image:caption>
+      <image:title>Advanced Casting Design and Simulation</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/services/metal-foams.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/4tf4lelv6pph.webp</image:loc>
+      <image:caption>Open-Cell Metal Foam Structure</image:caption>
+      <image:title>Innovative Metal Foam Technology</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/services/consulting.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/k6swy3pjnofc.webp</image:loc>
+      <image:caption>Smart Engineering Solutions and AI Technology</image:caption>
+      <image:title>AI-Powered Engineering Solutions</image:title>
+    </image:image>
+  </url>
+
+  <!-- Product Portfolio Pages -->
+  <url>
+    <loc>https://metalistexpert.com/projects/Failure_Analysis.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/km4k4raz12j1.webp</image:loc>
+      <image:caption>Industrial Failure Analysis Case Studies</image:caption>
+      <image:title>Failure Analysis Project Portfolio</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/projects/Casting_Design_and_Simulation.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/km4k4raz12j1.webp</image:loc>
+      <image:caption>Casting Design and Simulation Projects</image:caption>
+      <image:title>Casting Design Project Portfolio</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/projects/metal_foam.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/4tf4lelv6pph.webp</image:loc>
+      <image:caption>Open-Cell Metal Foam Development Projects</image:caption>
+      <image:title>Metal Foam Development Portfolio</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/projects/Technical_Consultancy_files.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/k6swy3pjnofc.webp</image:loc>
+      <image:caption>Technical Consultancy and Engineering Solutions</image:caption>
+      <image:title>Technical Consultancy Portfolio</image:title>
+    </image:image>
+  </url>
+
+  <!-- Product Pages -->
+  <url>
+    <loc>https://metalistexpert.com/products/Silencer.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/km4k4raz12j1.webp</image:loc>
+      <image:caption>Silencer Portfolio</image:caption>
+      <image:title>Silencer Solutions</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/products/Industrial_Equipment.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/jinu9h0falt7.webp</image:loc>
+      <image:caption>Custom-designed industrial metal foam Portfolio</image:caption>
+      <image:title>Manufacturing Equipment Solutions</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://metalistexpert.com/products/Testing_Systems.html</loc>
+    <lastmod>2025-01-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://metalistexpert.com/images/4tf4lelv6pph.webp</image:loc>
+      <image:caption>Testing Systems Portfolio</image:caption>
+      <image:title>Quality Assurance Solutions</image:title>
+    </image:image>
+  </url>
+
+</urlset>

@@ -1,0 +1,777 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/images/favicon/site.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Metalist Engineering Blog - Latest insights on materials engineering, failure analysis, casting design, and metal foam technology">
+    <meta name="keywords" content="materials engineering blog, failure analysis articles, casting simulation insights, metal foam technology">
+    <meta name="robots" content="index, follow">
+    <title>Blog | Metalist - Materials Engineering Insights</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#f97316',
+                        dark: '#1f2937',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        'montserrat': ['Montserrat', 'sans-serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'poppins', sans-serif; }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 48px; height: 48px;
+            border: 4px solid #e5e7eb;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Blog Card */
+        .blog-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+
+        /* Pagination */
+        .page-btn {
+            min-width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 8px; border: 1px solid #e5e7eb;
+            background: white; color: #6b7280; font-weight: 600;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .page-btn:hover:not(:disabled) { background: #2563eb; color: white; border-color: #2563eb; }
+        .page-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+        .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Article Content Styling */
+        .article-content h2 { font-family: 'montserrat', sans-serif; color: #1f2937; font-size: 1.75rem; font-weight: 700; margin: 2.5rem 0 1.5rem; }
+        .article-content h3 { font-family: 'montserrat', sans-serif; color: #374151; font-size: 1.5rem; font-weight: 600; margin: 2rem 0 1rem; }
+        .article-content p { margin-bottom: 1.5rem; line-height: 1.8; color: #4b5568; }
+        .article-content ul, .article-content ol { margin: 1.5rem 0; padding-left: 2rem; }
+        .article-content li { margin: 0.75rem 0; color: #4b5568; }
+        .article-content a { color: #2563eb; text-decoration: underline; transition: color 0.3s ease; }
+        .article-content a:hover { color: #f97316; }
+
+        /* ── Image Slider ── */
+        .img-slider { position: relative; overflow: hidden; width: 100%; height: 100%; }
+        .img-slider-track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.4,0,.2,1); }
+        .img-slider-track img { min-width: 100%; width: 100%; height: 100%; flex-shrink: 0; }
+        .slider-arrow {
+            position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; border: none; transition: all .2s;
+            background: rgba(0,0,0,.35); color: #fff;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,.18);
+        }
+        .slider-arrow:hover { background: rgba(0,0,0,.55); box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+        .slider-arrow.left { left: 10px; }
+        .slider-arrow.right { right: 10px; }
+        .slider-arrow svg { width: 18px; height: 18px; pointer-events: none; }
+        .slider-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 10; }
+        .slider-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; transition: all .25s; border: none; }
+        .slider-dot.active { background: #f97316; transform: scale(1.3); box-shadow: 0 0 6px rgba(249,115,22,.6); }
+        .slider-counter { position: absolute; top: 10px; right: 10px; z-index: 10; background: rgba(0,0,0,.5); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; backdrop-filter: blur(4px); }
+
+        /* Modal slider bigger controls */
+        .modal-slider .slider-arrow { width: 44px; height: 44px; }
+        .modal-slider .slider-arrow svg { width: 22px; height: 22px; }
+        .modal-slider .slider-dots { bottom: 16px; gap: 8px; }
+        .modal-slider .slider-dot { width: 10px; height: 10px; }
+    </style>
+</head>
+
+<body class="font-poppins text-gray-800 bg-light">
+    <header id="header" class="fixed w-full z-50 transition-all duration-300 bg-primary shadow-md">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <img src="https://flagcdn.com/24x18/gb.png" alt="United Kingdom Flag" class="w-6 h-auto">
+                    <a href="index.html" class="block">
+                        <img src="images/ChatGPT Image Jul 7, 2025, 11_43_12 AM.png" alt="Metalist Engineering Excellence" class="w-52 h-20 object-cover" loading="lazy">
+                    </a>
+                </div>
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="index.html" class="text-white font-medium hover:text-accent transition-colors">Home</a></li>
+                    <li><a href="index.html#services" class="text-white font-medium hover:text-accent transition-colors">Services</a></li>
+                    <li><a href="index.html#projects" class="text-white font-medium hover:text-accent transition-colors">Projects</a></li>
+                    <li class="relative group">
+                        <a href="index.html#products" class="text-white font-medium hover:text-accent transition-colors flex items-center gap-1">
+                            Products
+                            <i class="fas fa-chevron-down text-xs transition-transform duration-200 transform group-hover:rotate-180"></i>
+                        </a>
+                        <ul class="absolute top-full left-0 mt-2 bg-primary rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 min-w-[350px] z-50">
+                            <li><a href="products/Custom_designed_parts.html" class="block px-4 py-2 text-white hover:bg-secondary transition-colors">Custom-designed parts</a></li>
+                            <li><a href="products/Silencer.html" class="block px-4 py-2 text-white hover:bg-secondary transition-colors">Silencer</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="blogs.html" class="text-accent font-semibold transition-colors">Blogs</a></li>
+                    <li><a href="index.html#about" class="text-white font-medium hover:text-accent transition-colors">About Us</a></li>
+                    <li><a href="index.html#contact" class="text-white font-medium hover:text-accent transition-colors">Contact Us</a></li>
+                </ul>
+                <div class="md:hidden text-white text-2xl cursor-pointer" id="mobile-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+
+            <div id="mobile-menu" class="md:hidden bg-white fixed top-[70px] left-0 w-full h-0 overflow-hidden transition-all duration-300">
+                <div class="flex flex-col p-6 space-y-4">
+                    <a href="index.html" class="text-primary font-medium py-2">Home</a>
+                    <a href="index.html#services" class="text-primary font-medium py-2">Services</a>
+                    <a href="index.html#projects" class="text-primary font-medium py-2">Projects</a>
+                    <div class="mobile-products-group">
+                        <button type="button" id="mobile-products-button" class="w-full flex items-center justify-between text-primary font-medium py-2">
+                            <span>Products</span>
+                            <i class="fas fa-chevron-down transition-transform duration-200 transform"></i>
+                        </button>
+                        <div id="mobile-products-menu" class="hidden flex flex-col space-y-2 pl-4 mt-2">
+                            <a href="products/Custom_designed_parts.html" class="text-primary font-medium py-2">Custom-designed parts</a>
+                            <a href="products/Silencer.html" class="text-primary font-medium py-2">Silencer</a>
+                        </div>
+                    </div>
+                    <a href="blogs.html" class="text-accent font-semibold py-2">Blogs</a>
+                    <a href="index.html#about" class="text-primary font-medium py-2">About Us</a>
+                    <a href="index.html#contact" class="text-primary font-medium py-2">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="blog-hero pt-32 pb-20 bg-light">
+        <div class="container mx-auto px-4 relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-primary font-montserrat text-center mb-4" data-aos="fade-up">
+                Engineering Insights & Innovation
+            </h1>
+            <p class="text-xl text-gray-700 text-center max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="100">
+                Discover the latest advances in materials engineering, failure analysis, casting design, and metal foam technology.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div id="loading" class="hidden flex justify-center items-center py-20">
+                <div class="spinner"></div>
+                <p class="ml-4 text-gray-600 text-lg">Loading articles...</p>
+            </div>
+
+            <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+            <div id="noResults" class="hidden text-center py-12">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-gray-100 rounded-full mb-6">
+                    <i class="fas fa-inbox text-3xl text-gray-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-700 mb-3">No articles yet</h3>
+                <p class="text-gray-500 max-w-md mx-auto">We're working on amazing content. Check back soon for engineering insights and innovations.</p>
+            </div>
+
+            <div id="pagination" class="flex justify-center items-center gap-2 mt-16"></div>
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div id="articleModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 items-center justify-center p-0 md:p-4">
+        <div class="bg-white rounded-none md:rounded-lg shadow-2xl w-full h-full md:max-w-6xl md:h-[90vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center p-4 border-b bg-light sticky top-0 z-10">
+                <h1 id="modalTitle" class="text-xl md:text-2xl font-bold text-primary font-montserrat truncate pr-4"></h1>
+                <button class="text-gray-500 hover:text-red-500 transition-transform transform hover:rotate-90" onclick="closeModal()">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+                <!-- Desktop Sidebar: Related Articles -->
+                <div class="hidden md:block md:w-1/3 md:max-w-sm bg-light md:border-r overflow-y-auto p-4">
+                    <h3 class="text-xl font-semibold text-primary mb-4">Related Articles</h3>
+                    <div id="relatedArticles" class="space-y-4"></div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="flex-1 overflow-y-auto" id="modalScrollArea">
+                    <!-- Image Slider Area -->
+                    <div id="modalImageArea" class="h-64 md:h-96 bg-gray-100 relative overflow-hidden"></div>
+
+                    <!-- Article Meta -->
+                    <div class="p-6 border-b">
+                        <span id="modalCategory" class="inline-block bg-accent text-white text-sm font-semibold px-3 py-1 rounded-full mb-4"></span>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center text-gray-600 text-sm gap-2">
+                            <span id="modalDate" class="flex items-center"><i class="far fa-calendar mr-2 text-primary"></i></span>
+                            <span class="flex items-center"><i class="far fa-user mr-2 text-primary"></i>Metalist Team</span>
+                        </div>
+                    </div>
+
+                    <!-- Article Body -->
+                    <div class="article-content p-6" id="modalContent"></div>
+
+                    <!-- Mobile Related Articles -->
+                    <div class="md:hidden bg-light border-t p-4">
+                        <h3 class="text-xl font-semibold text-primary mb-4">Related Articles</h3>
+                        <div id="relatedArticlesMobile" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-10">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold font-montserrat mb-4">Metalist</h3>
+                    <p class="text-gray-300 mb-4">Transforming complex engineering challenges into precise and impactful solutions.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/company/108234867/admin/page-posts/published/" class="text-gray-300 hover:text-accent transition-colors"><i class="fab fa-linkedin-in text-xl"></i></a>
+                        <a href="https://www.youtube.com/metalist" class="text-gray-300 hover:text-accent transition-colors"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-accent transition-colors">Home</a></li>
+                        <li><a href="index.html#services" class="text-gray-300 hover:text-accent transition-colors">Services</a></li>
+                        <li><a href="index.html#projects" class="text-gray-300 hover:text-accent transition-colors">Projects</a></li>
+                        <li><a href="blogs.html" class="text-gray-300 hover:text-accent transition-colors">Blogs</a></li>
+                        <li><a href="index.html#products" class="text-gray-300 hover:text-accent transition-colors">Products</a></li>
+                        <li><a href="index.html#about" class="text-gray-300 hover:text-accent transition-colors">About Us</a></li>
+                        <li><a href="index.html#contact" class="text-gray-300 hover:text-accent transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="services/failure-analysis.html" class="text-gray-300 hover:text-accent transition-colors">Failure Analysis</a></li>
+                        <li><a href="services/design-simulation.html" class="text-gray-300 hover:text-accent transition-colors">Design and Simulation</a></li>
+                        <li><a href="services/metal-foams.html" class="text-gray-300 hover:text-accent transition-colors">Open Cell Metal Foam</a></li>
+                        <li><a href="services/consulting.html" class="text-gray-300 hover:text-accent transition-colors">Smart Engineering Solutions</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-xl font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Subscribe for industry insights and updates.</p>
+                    <form id="newsletterForm" class="flex">
+                        <input type="email" placeholder="Your email" required class="px-4 py-2 w-full rounded-l-md focus:outline-none text-gray-800 transition-colors">
+                        <button type="submit" class="bg-accent hover:bg-primary px-4 py-2 rounded-r-md transition-colors"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">&copy; 2025 Metalist. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="privacy.html" class="text-gray-400 hover:text-accent transition-colors">Privacy</a>
+                    <a href="terms.html" class="text-gray-400 hover:text-accent transition-colors">Terms</a>
+                    <a href="cookies.html" class="text-gray-400 hover:text-accent transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-accent hover:bg-primary text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 transform scale-0">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, easing: 'ease-in-out', once: true });
+
+        /* ─── Config ─── */
+        const API_BASE = 'https://api.seotize.net/articles';
+        const SITE_URL = 'metalistexpert.com';
+        const FALLBACK_IMG = 'https://via.placeholder.com/800x400?text=Metalist+Insight';
+        let currentPage = 1;
+        let totalPages = 1;
+        let totalArticles = 0;
+        let articles = [];
+
+        /* ─── Helpers ─── */
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+        function getImgs(a) { return (a.images && a.images.length) ? a.images : [FALLBACK_IMG]; }
+
+        /* ─── Slider System ─── */
+        const ARROW_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+        const ARROW_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>';
+
+        function buildSlider(images, alt, opts = {}) {
+            const id = opts.id || ('sl_' + Math.random().toString(36).slice(2, 8));
+            const wrapClass = opts.modal ? 'modal-slider' : '';
+
+            if (images.length <= 1) {
+                const src = images[0] || FALLBACK_IMG;
+                if (opts.modal) {
+                    return `<div class="img-slider" style="height:100%"><div class="img-slider-track"><img src="${src}" alt="${alt}" onerror="this.src='${FALLBACK_IMG}'"></div></div>`;
+                }
+                return `<img src="${src}" alt="${alt}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">`;
+            }
+
+            const trackImgs = images.map(src =>
+                `<img src="${src}" alt="${alt}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">`
+            ).join('');
+
+            const dots = images.map((_, i) =>
+                `<button class="slider-dot${i === 0 ? ' active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`
+            ).join('');
+
+            return `
+            <div class="img-slider ${wrapClass}" id="${id}" data-count="${images.length}" data-current="0"
+                 onclick="event.stopPropagation()">
+                <div class="img-slider-track" id="${id}_track">${trackImgs}</div>
+                <button class="slider-arrow left" onclick="event.preventDefault();event.stopPropagation();slideGo('${id}',-1)" aria-label="Previous">${ARROW_LEFT}</button>
+                <button class="slider-arrow right" onclick="event.preventDefault();event.stopPropagation();slideGo('${id}',1)" aria-label="Next">${ARROW_RIGHT}</button>
+                <div class="slider-dots" id="${id}_dots">${dots}</div>
+                <div class="slider-counter">${images.length} photos</div>
+            </div>`;
+        }
+
+        function slideGo(id, dir) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const count = parseInt(el.dataset.count);
+            let cur = parseInt(el.dataset.current);
+            cur = (cur + dir + count) % count;
+            slideSet(id, cur);
+        }
+
+        function slideSet(id, idx) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.dataset.current = idx;
+            const track = document.getElementById(id + '_track');
+            if (track) track.style.transform = `translateX(-${idx * 100}%)`;
+            const dots = document.getElementById(id + '_dots');
+            if (dots) {
+                dots.querySelectorAll('.slider-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === idx);
+                });
+            }
+        }
+
+        function initSliderDots(parentEl) {
+            parentEl.querySelectorAll('.slider-dots .slider-dot').forEach(dot => {
+                dot.addEventListener('click', function (e) {
+                    e.preventDefault(); e.stopPropagation();
+                    const slider = this.closest('.img-slider');
+                    if (slider) slideSet(slider.id, parseInt(this.dataset.slide));
+                });
+            });
+        }
+
+        function initSliderTouch(parentEl) {
+            parentEl.querySelectorAll('.img-slider').forEach(slider => {
+                let startX = 0, startY = 0, moving = false;
+                slider.addEventListener('touchstart', e => {
+                    startX = e.touches[0].clientX;
+                    startY = e.touches[0].clientY;
+                    moving = true;
+                }, { passive: true });
+                slider.addEventListener('touchmove', e => {
+                    if (!moving) return;
+                    const dx = e.touches[0].clientX - startX;
+                    const dy = e.touches[0].clientY - startY;
+                    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+                slider.addEventListener('touchend', e => {
+                    if (!moving) return;
+                    moving = false;
+                    const dx = e.changedTouches[0].clientX - startX;
+                    if (Math.abs(dx) > 40) {
+                        slideGo(slider.id, dx < 0 ? 1 : -1);
+                    }
+                }, { passive: true });
+            });
+        }
+
+        /* ─── Load Articles ─── */
+        async function loadArticles(page = 1) {
+            const loading = document.getElementById('loading');
+            const blogGrid = document.getElementById('blogGrid');
+            const noResults = document.getElementById('noResults');
+            const pagination = document.getElementById('pagination');
+
+            loading.classList.remove('hidden');
+            loading.classList.add('flex');
+            blogGrid.innerHTML = '';
+            noResults.classList.add('hidden');
+            pagination.innerHTML = '';
+
+            try {
+                const url = `${API_BASE}?url=${SITE_URL}/&page=${page}&page_size=9`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.code === 200 && data.status === 'success' && data.data?.articles) {
+                    articles = data.data.articles;
+                    // pagination lives at root level OR inside data — check both
+                    const p = data.pagination || data.data?.pagination || {};
+                    currentPage = p.current || page;
+                    totalPages = p.pages || 1;
+                    totalArticles = p.total || articles.length;
+
+                    if (articles.length === 0) {
+                        noResults.classList.remove('hidden');
+                    } else {
+                        renderArticles();
+                        renderPagination();
+                    }
+                } else {
+                    articles = [];
+                    noResults.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error loading articles:', error);
+                articles = [];
+                noResults.classList.remove('hidden');
+            } finally {
+                loading.classList.add('hidden');
+                loading.classList.remove('flex');
+            }
+        }
+
+        /* ─── Render Cards ─── */
+        function renderArticles() {
+            const blogGrid = document.getElementById('blogGrid');
+            blogGrid.innerHTML = '';
+
+            articles.forEach((article, index) => {
+                const imgs = getImgs(article);
+                const sliderId = 'card_sl_' + index;
+                const sliderHTML = buildSlider(imgs, article.subject, { id: sliderId });
+
+                const card = document.createElement('div');
+                card.className = 'blog-card bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer';
+                card.setAttribute('data-aos', 'fade-up');
+                card.setAttribute('data-aos-delay', (index * 100).toString());
+                card.onclick = (e) => {
+                    // Don't navigate if clicking inside a slider control
+                    if (e.target.closest('.slider-arrow') || e.target.closest('.slider-dot') || e.target.closest('.slider-dots')) return;
+                    openArticle(article.article_id);
+                };
+
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-gray-200">${sliderHTML}</div>
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar-alt mr-2 text-primary"></i>
+                            <span>${formatDate(article.creation_time)}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3 hover:text-primary transition-colors line-clamp-2">
+                            ${article.subject}
+                        </h3>
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center text-accent hover:text-primary transition-colors font-semibold">
+                                Read Article
+                                <i class="fas fa-arrow-right ml-2 transform hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                blogGrid.appendChild(card);
+            });
+
+            // Init sliders on grid cards
+            initSliderDots(blogGrid);
+            initSliderTouch(blogGrid);
+
+            if (typeof AOS !== 'undefined') AOS.refresh();
+        }
+
+        /* ─── Pagination ─── */
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            pagination.innerHTML = '';
+
+            if (!articles.length) return;
+
+            // Only show nav buttons if more than 1 page
+            if (totalPages > 1) {
+                // Previous button
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'page-btn';
+                prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                prevBtn.disabled = currentPage <= 1;
+                prevBtn.onclick = () => { if (currentPage > 1) goToPage(currentPage - 1); };
+                pagination.appendChild(prevBtn);
+
+                // Smart page range
+                let startPage = Math.max(1, currentPage - 2);
+                let endPage = Math.min(totalPages, currentPage + 2);
+                if (currentPage <= 3) endPage = Math.min(5, totalPages);
+                if (currentPage >= totalPages - 2) startPage = Math.max(1, totalPages - 4);
+
+                // First page + ellipsis
+                if (startPage > 1) {
+                    pagination.appendChild(makePageBtn(1));
+                    if (startPage > 2) pagination.appendChild(makeEllipsis());
+                }
+
+                // Page number buttons
+                for (let i = startPage; i <= endPage; i++) {
+                    pagination.appendChild(makePageBtn(i, i === currentPage));
+                }
+
+                // Ellipsis + last page
+                if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) pagination.appendChild(makeEllipsis());
+                    pagination.appendChild(makePageBtn(totalPages));
+                }
+
+                // Next button
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'page-btn';
+                nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                nextBtn.disabled = currentPage >= totalPages;
+                nextBtn.onclick = () => { if (currentPage < totalPages) goToPage(currentPage + 1); };
+                pagination.appendChild(nextBtn);
+            }
+
+            // Always show article count info
+            const info = document.createElement('span');
+            info.className = 'text-sm text-gray-500' + (totalPages > 1 ? ' ml-3' : '');
+            const from = (currentPage - 1) * 9 + 1;
+            const to = Math.min(currentPage * 9, totalArticles);
+            info.textContent = `Showing ${from}\u2013${to} of ${totalArticles} articles`;
+            pagination.appendChild(info);
+        }
+
+        function makePageBtn(num, active = false) {
+            const btn = document.createElement('button');
+            btn.className = 'page-btn' + (active ? ' active' : '');
+            btn.textContent = num;
+            if (!active) btn.onclick = () => goToPage(num);
+            return btn;
+        }
+
+        function makeEllipsis() {
+            const span = document.createElement('span');
+            span.textContent = '\u2026';
+            span.className = 'px-2 py-2 text-gray-400 text-sm cursor-default select-none';
+            return span;
+        }
+
+        function goToPage(page) {
+            if (page < 1 || page > totalPages || page === currentPage) return;
+            loadArticles(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ─── Article Modal ─── */
+        async function openArticle(articleId) {
+            const modal = document.getElementById('articleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            const modalImageArea = document.getElementById('modalImageArea');
+            const modalDate = document.getElementById('modalDate');
+            const modalCategory = document.getElementById('modalCategory');
+            const relatedArticles = document.getElementById('relatedArticles');
+            const relatedArticlesMobile = document.getElementById('relatedArticlesMobile');
+            const modalScrollArea = document.getElementById('modalScrollArea');
+
+            // Show modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            // Loading state
+            modalTitle.textContent = 'Loading...';
+            modalContent.innerHTML = '<div class="flex justify-center py-10"><div class="spinner"></div></div>';
+            modalImageArea.innerHTML = '<div class="flex items-center justify-center h-full"><div class="spinner"></div></div>';
+            relatedArticles.innerHTML = '';
+            relatedArticlesMobile.innerHTML = '';
+            modalDate.innerHTML = '';
+            modalCategory.textContent = '';
+
+            try {
+                const url = `${API_BASE}?url=${SITE_URL}/&article_id=${articleId}`;
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.code === 200 && data.data?.article) {
+                    const article = data.data.article;
+                    const imgs = getImgs(article);
+
+                    // Title
+                    modalTitle.textContent = article.subject;
+
+                    // Date & category
+                    modalDate.innerHTML = `<i class="far fa-calendar mr-2 text-primary"></i>${formatDate(article.creation_time)}`;
+                    modalCategory.textContent = 'Materials Engineering';
+
+                    // Image slider in modal
+                    const heroSlider = buildSlider(imgs, article.subject, { modal: true, id: 'modal_hero_slider' });
+                    modalImageArea.innerHTML = heroSlider;
+                    initSliderDots(modalImageArea);
+                    initSliderTouch(modalImageArea);
+
+                    // Article body
+                    modalContent.innerHTML = article.body || '<p>No content available.</p>';
+
+                    // Related articles
+                    const otherArticles = articles.filter(a => a.article_id !== articleId).slice(0, 4);
+                    const relatedHTML = otherArticles.length > 0
+                        ? otherArticles.map(a => `
+                            <div class="bg-white rounded-lg shadow-sm overflow-hidden cursor-pointer hover:shadow-md transition" onclick="openArticle('${a.article_id}')">
+                                <img src="${getImgs(a)[0]}" alt="${a.subject}" class="w-full object-cover" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
+                                <div class="p-3">
+                                    <h4 class="font-semibold text-sm text-primary line-clamp-2">${a.subject}</h4>
+                                    <p class="text-xs text-gray-500 mt-1">${formatDate(a.creation_time)}</p>
+                                </div>
+                            </div>
+                        `).join('')
+                        : '<p class="text-sm text-gray-500">No related articles found.</p>';
+
+                    relatedArticles.innerHTML = relatedHTML;
+                    relatedArticlesMobile.innerHTML = relatedHTML;
+
+                    // Scroll to top of modal content
+                    if (modalScrollArea) modalScrollArea.scrollTop = 0;
+
+                    // Update URL
+                    const newUrl = new URL(window.location);
+                    newUrl.searchParams.set('id', articleId);
+                    window.history.pushState({}, '', newUrl);
+                } else {
+                    modalContent.innerHTML = '<p class="text-red-500 p-6">Article not found. Please try again later.</p>';
+                    modalImageArea.innerHTML = '';
+                }
+            } catch (error) {
+                console.error('Error loading article:', error);
+                modalContent.innerHTML = '<p class="text-red-500 p-6">Error loading article. Please try again later.</p>';
+                modalImageArea.innerHTML = '';
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('articleModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+
+            const newUrl = new URL(window.location);
+            newUrl.searchParams.delete('id');
+            window.history.pushState({}, '', newUrl);
+        }
+
+        /* ─── Event Listeners ─── */
+
+        // ESC to close modal
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        // Click outside modal content to close
+        document.getElementById('articleModal').addEventListener('click', function (e) {
+            if (e.target === this) closeModal();
+        });
+
+        // Back/forward browser navigation
+        window.addEventListener('popstate', () => {
+            const params = new URLSearchParams(location.search);
+            const id = params.get('id');
+            if (id) openArticle(id);
+            else closeModal();
+        });
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileProductsButton = document.getElementById('mobile-products-button');
+        const mobileProductsMenu = document.getElementById('mobile-products-menu');
+
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('h-0')) {
+                    mobileMenu.classList.remove('h-0');
+                    mobileMenu.classList.add('h-auto');
+                    mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    mobileMenu.classList.remove('h-auto');
+                    mobileMenu.classList.add('h-0');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    if (mobileProductsMenu && !mobileProductsMenu.classList.contains('hidden')) {
+                        mobileProductsMenu.classList.add('hidden');
+                        const icon = mobileProductsButton?.querySelector('i');
+                        if (icon) icon.classList.remove('rotate-180');
+                    }
+                }
+            });
+
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('h-auto');
+                    mobileMenu.classList.add('h-0');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    if (mobileProductsMenu && !mobileProductsMenu.classList.contains('hidden')) {
+                        mobileProductsMenu.classList.add('hidden');
+                        const icon = mobileProductsButton?.querySelector('i');
+                        if (icon) icon.classList.remove('rotate-180');
+                    }
+                });
+            });
+        }
+
+        if (mobileProductsButton && mobileProductsMenu) {
+            mobileProductsButton.addEventListener('click', (e) => {
+                e.preventDefault(); e.stopPropagation();
+                mobileProductsMenu.classList.toggle('hidden');
+                const icon = mobileProductsButton.querySelector('i');
+                if (icon) icon.classList.toggle('rotate-180');
+            });
+        }
+
+        // Back to top
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                backToTopBtn.classList.toggle('scale-100', window.scrollY > 300);
+            });
+            backToTopBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // Newsletter
+        const newsletterForm = document.getElementById('newsletterForm');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                alert('Thank you for subscribing!');
+                this.reset();
+            });
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function () {
+            loadArticles();
+            const articleId = new URLSearchParams(window.location.search).get('id');
+            if (articleId) setTimeout(() => openArticle(articleId), 800);
+        });
+    </script>
+</body>
+</html>
