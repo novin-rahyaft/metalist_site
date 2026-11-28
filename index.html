@@ -23,10 +23,10 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/bitter-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/source-sans-3-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=7eb3167b7e">
+<link rel="stylesheet" href="assets/css/site.css?v=dd7a7264e4">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Metalist Expert Ltd","alternateName":"Metalist","url":"https://metalistexpert.com/","logo":"https://metalistexpert.com/images/brand/metalist-logo.png","email":"info@metalistexpert.com","telephone":"+44 7474 546952","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"},"identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"16499644"},"sameAs":["https://www.linkedin.com/company/108234867/"],"knowsAbout":["Materials engineering","Metallurgy","Failure analysis","Remaining life assessment","Casting simulation","Open-cell metal foams","Artificial intelligence in engineering"]}</script>
 </head>
-<body>
+<body class="has-hero">
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="brand-stripe" aria-hidden="true"></div>
 <header class="site-header">
@@ -72,37 +72,79 @@
   </div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div>
-      <h1 id="hero-title">Materials engineering that solves industrial problems</h1>
-      <p class="lead">We investigate why components fail, design and simulate castings, make open-cell nickel and copper foams, and build AI software for engineering decisions. Our team combines decades of academic research with hands-on industrial practice.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="#contact">Discuss your project</a>
-        <a class="btn btn--secondary" href="#ai">See our AI projects</a>
+<section class="hero-slider" aria-roledescription="carousel" aria-label="Metalist Expert highlights">
+  <div class="slides">
+    <div class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 6">
+      <img class="slide-img slide-img--low" src="images/hero/compressor-rotor.webp" srcset="images/hero/compressor-rotor-1000.webp 1000w, images/hero/compressor-rotor.webp 2000w" sizes="100vw" alt="Axial compressor rotor with rows of blades" width="2000" height="1500" fetchpriority="high" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="wrap slide-content">
+        <h1 class="slide-title">Expert-led materials engineering</h1>
+        <p class="slide-text">Decades of academic and industrial experience at your service</p>
+        <a class="btn btn--primary" href="#services">Explore our services</a>
       </div>
-      <dl class="track-record">
-        <div>
-          <dt>100+ failure investigations</dt>
-          <dd>Industrial components examined for fracture, fatigue, creep, corrosion and wear</dd>
-        </div>
-        <div>
-          <dt>Hundreds of casting simulations</dt>
-          <dd>Process design and optimisation for steel, cast iron and aluminium castings</dd>
-        </div>
-        <div>
-          <dt>Patented foam technology</dt>
-          <dd>Open-cell nickel and copper foams with controlled porosity and geometry</dd>
-        </div>
-        <div>
-          <dt>Proven simulation software</dt>
-          <dd>Casting simulation software developed by our team members won a WIPO gold medal and is used in industry</dd>
-        </div>
-      </dl>
     </div>
-    <figure class="hero-figure">
-      <img src="images/home/turbine-blades.webp" alt="Rows of turbine blades on a rotor during inspection" width="1800" height="1350" fetchpriority="high" decoding="async">
-    </figure>
+    <div class="slide slide--render" role="group" aria-roledescription="slide" aria-label="2 of 6">
+      <img class="slide-img" src="images/hero/valve-casting-simulation.webp" alt="Temperature simulation of a steel valve casting" width="1136" height="934" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="wrap slide-content">
+        <h2 class="slide-title">AI-powered engineering</h2>
+        <p class="slide-text">Intelligent software for steel alloy identification and casting simulation</p>
+        <a class="btn btn--primary" href="#ai">See our AI projects</a>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 6">
+      <img class="slide-img" src="images/hero/copper-nickel-foam.webp" srcset="images/hero/copper-nickel-foam-800.webp 800w, images/hero/copper-nickel-foam.webp 1280w" sizes="100vw" alt="Close-up of open-cell copper and nickel foam" width="1280" height="853" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="wrap slide-content">
+        <h2 class="slide-title">Tailored metal foams</h2>
+        <p class="slide-text">Open-cell nickel and copper foams with precise porosity, made with our patented process</p>
+        <a class="btn btn--primary" href="services/metal-foams.html">Discover our foams</a>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 6">
+      <img class="slide-img" src="images/hero/turbine-blades.webp" srcset="images/hero/turbine-blades-1000.webp 1000w, images/hero/turbine-blades.webp 2000w" sizes="100vw" alt="Damaged turbine blades on a rotor" width="2000" height="1500" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="wrap slide-content">
+        <h2 class="slide-title">Failure analysis &amp; life assessment</h2>
+        <p class="slide-text">Root-cause analysis and remaining-life prediction to keep operations safe</p>
+        <a class="btn btn--primary" href="services/failure-analysis.html">Our failure analysis</a>
+      </div>
+    </div>
+    <div class="slide slide--render" role="group" aria-roledescription="slide" aria-label="5 of 6">
+      <img class="slide-img" src="images/hero/wheel-casting-simulation.webp" alt="Simulation of an aluminium wheel solidifying in its mould" width="700" height="639" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="wrap slide-content">
+        <h2 class="slide-title">Advanced casting simulation</h2>
+        <p class="slide-text">Predictive casting design and process optimisation for sound castings</p>
+        <a class="btn btn--primary" href="services/design-simulation.html">Casting design &amp; simulation</a>
+      </div>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="6 of 6">
+      <img class="slide-img" src="images/hero/molten-copper-pour.webp" srcset="images/hero/molten-copper-pour-800.webp 800w, images/hero/molten-copper-pour.webp 1398w" sizes="100vw" alt="Molten copper being poured from a ladle into a mould" width="1398" height="992" loading="lazy" decoding="async">
+      <div class="slide-shade"></div>
+      <div class="wrap slide-content">
+        <h2 class="slide-title">Technical consultancy</h2>
+        <p class="slide-text">Practical metallurgical solutions for production, material selection and process improvement</p>
+        <a class="btn btn--primary" href="projects/Technical_Consultancy_files.html">See consultancy projects</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap slider-controls">
+    <button class="slider-arrow" type="button" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="slider-dots"></div>
+    <button class="slider-arrow" type="button" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="slider-pause" type="button" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+  </div>
+</section>
+
+<section class="credentials" aria-label="Track record">
+  <div class="wrap">
+    <dl class="credentials-list">
+      <div><dt>100+ failure investigations</dt><dd>Fracture, fatigue, creep and corrosion</dd></div>
+      <div><dt>Hundreds of casting simulations</dt><dd>Steel, cast iron and aluminium</dd></div>
+      <div><dt>Patented foam process</dt><dd>Nickel and copper, any porosity</dd></div>
+      <div><dt>WIPO gold medal</dt><dd>For simulation software developed by our team</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -579,6 +621,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=f4989d66ad" defer></script>
+<script src="assets/js/site.js?v=08f773ddb4" defer></script>
 </body>
 </html>
