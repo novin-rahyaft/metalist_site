@@ -438,7 +438,7 @@
   /* ------------------------------------------------------------------ 4. Reveal + count */
   function setupReveal() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;
-    var selectors = '.section-head, .service, .ai-intro > *, .ai-project, .ai-closing > *, .work-item, .product, .person, .related li, .gallery li, .facts, .prose > h2, .label-list li, .objective, .credentials-list > li, .contact-card, .contact-form, .sim, .foam-explorer, .table-wrap, .cta-band .wrap > *';
+    var selectors = '.section-head, .pillars li, .tiles li, .stat-row li, .project-intro > *, details.more, .filters, .noise-demo > *, .process li, .service, .ai-intro > *, .ai-project, .ai-closing > *, .work-item, .product, .person, .related li, .gallery li, .facts, .prose > h2, .label-list li, .objective, .credentials-list > li, .contact-card, .contact-form, .sim, .foam-explorer, .table-wrap, .cta-band .wrap > *';
     var els = Array.prototype.slice.call(document.querySelectorAll(selectors));
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -475,9 +475,107 @@
     });
   }
 
+  /* ------------------------------------------------------------------ 5. Process line */
+  function setupProcess() {
+    document.querySelectorAll('.process').forEach(function (ol) {
+      if (reduceMotion) { ol.classList.add('is-active'); return; }
+      onVisible(ol, function (v) { if (v) ol.classList.add('is-active'); });
+    });
+  }
+
+  /* ------------------------------------------------------------------ 6. Case filters */
+  function setupFilters() {
+    document.querySelectorAll('.filters').forEach(function (bar) {
+      var list = bar.parentElement.querySelector('[data-filterable]');
+      if (!list) return;
+      var items = Array.prototype.slice.call(list.children);
+      bar.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-filter]');
+        if (!btn) return;
+        var f = btn.getAttribute('data-filter');
+        bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        items.forEach(function (li, n) {
+          var show = f === 'all' || li.getAttribute('data-cat') === f;
+          li.classList.toggle('is-hidden', !show);
+          li.classList.remove('is-entering');
+          if (show && !reduceMotion) {
+            void li.offsetWidth;
+            li.style.animationDelay = Math.min(n, 8) * 30 + 'ms';
+            li.classList.add('is-entering');
+          }
+          if (li.classList.contains('reveal')) li.classList.add('is-visible');
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------ 7. Silencer noise */
+  function NoiseDemo(canvas) {
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height, mid = H / 2;
+    var x0 = W * 0.38, x1 = W * 0.62;   // foam block
+    var t = 0, raf = 0, running = false;
+    // real nickel foam photograph as the texture of the silencer block
+    var tex = null;
+    if (canvas.getAttribute('data-texture')) {
+      var im = new Image();
+      im.onload = function () { tex = im; draw(); };
+      im.src = canvas.getAttribute('data-texture');
+    }
+    function amp(x) {
+      var A = H * 0.3;
+      if (x < x0) return A;
+      if (x < x1) return A * Math.exp(-3.2 * (x - x0) / (x1 - x0));
+      return A * Math.exp(-3.2);
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#0e141b'; ctx.fillRect(0, 0, W, H);
+      // pipe walls
+      ctx.fillStyle = '#2a3646';
+      ctx.fillRect(0, 14, W, 8); ctx.fillRect(0, H - 22, W, 8);
+      // sound wave
+      ctx.lineWidth = 3; ctx.lineCap = 'round';
+      for (var layer = 0; layer < 2; layer++) {
+        ctx.beginPath();
+        for (var x = 0; x <= W; x += 3) {
+          var a = amp(x) * (layer ? 0.55 : 1);
+          var y = mid + Math.sin(x * 0.045 - t * (layer ? 2.2 : 3)) * a;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = layer ? 'rgba(244,169,29,.55)' : '#ff7a33';
+        ctx.globalAlpha = 1;
+        ctx.stroke();
+      }
+      // foam block drawn over the wave, so the wave shows faintly through the open cells
+      ctx.save();
+      ctx.globalAlpha = 0.86;
+      if (tex) {
+        // bottom half of the photo is nickel foam
+        var sh = tex.height * 0.42, sy = tex.height * 0.56;
+        var sw = sh * (x1 - x0) / (H - 44);
+        ctx.drawImage(tex, (tex.width - sw) / 2, sy, sw, sh, x0, 22, x1 - x0, H - 44);
+      } else {
+        ctx.fillStyle = '#5f6872'; ctx.fillRect(x0, 22, x1 - x0, H - 44);
+      }
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
+      ctx.strokeRect(x0 + .5, 22.5, x1 - x0 - 1, H - 45);
+    }
+    function loop() { if (!running) return; t += 0.03; draw(); raf = requestAnimationFrame(loop); }
+    draw();
+    if (!reduceMotion) onVisible(canvas, function (v) {
+      if (v && !running) { running = true; raf = requestAnimationFrame(loop); }
+      if (!v) { running = false; cancelAnimationFrame(raf); }
+    });
+  }
+
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
+  document.querySelectorAll('.noise-canvas').forEach(function (c) { NoiseDemo(c); });
+  setupProcess();
+  setupFilters();
   setupCounters();
   setupReveal();
 })();

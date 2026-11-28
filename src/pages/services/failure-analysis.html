@@ -6,8 +6,10 @@ nav: services
 crumbs: Home=index.html; Services=index.html#services; Failure analysis
 -->
 
-<section class="page-hero">
-  <div class="wrap">
+<section class="page-hero page-hero--image">
+  <img class="page-hero-img" src="{{root}}images/hero/turbine-blades.webp" srcset="{{root}}images/hero/turbine-blades-1000.webp 1000w, {{root}}images/hero/turbine-blades.webp 2000w" sizes="100vw" alt="" data-eager>
+  <div class="page-hero-shade"></div>
+  <div class="wrap page-hero-content">
     {{breadcrumb}}
     <h1>Failure analysis and remaining life assessment</h1>
     <p class="lead">Our failure analysis team brings together academic and industry specialists with the tools and knowledge to carry out structural and microstructural damage analysis on industrial components.</p>
@@ -34,6 +36,21 @@ crumbs: Home=index.html; Services=index.html#services; Failure analysis
         <div><dt>Track record</dt><dd>More than 100 completed projects</dd></div>
       </dl>
     </aside>
+  </div>
+</section>
+
+<section class="section section--ink" aria-labelledby="fa-process">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="fa-process">How an investigation works</h2>
+      <p class="lead">From the damaged part to a documented answer and a plan to stop it happening again.</p>
+    </div>
+    <ol class="process">
+      <li><span class="step-dot">1</span><h3>Examine the damage</h3><p>Visual, structural and fracture-surface examination of the failed component.</p></li>
+      <li><span class="step-dot">2</span><h3>Laboratory analysis</h3><p>Microstructural examination and testing to identify the material and the damage mechanisms.</p></li>
+      <li><span class="step-dot">3</span><h3>Root cause</h3><p>We identify the type of damage, its causes and every mechanism involved.</p></li>
+      <li><span class="step-dot">4</span><h3>Report and life assessment</h3><p>A documented report with a standards review and, where needed, remaining-life estimates and life extension strategies.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -65,7 +82,7 @@ crumbs: Home=index.html; Services=index.html#services; Failure analysis
     <ul class="related">
       <li><a href="{{root}}services/design-simulation.html"><strong>Casting design &amp; simulation</strong><span>Process design and optimisation from hundreds of industrial simulation projects.</span></a></li>
       <li><a href="{{root}}services/metal-foams.html"><strong>Open-cell metal foams</strong><span>Patented nickel and copper foams with controlled porosity and geometry.</span></a></li>
-      <li><a href="{{root}}services/consulting.html"><strong>Smart engineering solutions</strong><span>AI-based steel alloy identification and AI-powered casting simulation.</span></a></li>
+      <li><a href="{{root}}services/smart-engineering-solutions.html"><strong>Smart engineering solutions</strong><span>AI-based steel alloy identification and AI-powered casting simulation.</span></a></li>
     </ul>
   </div>
 </section>

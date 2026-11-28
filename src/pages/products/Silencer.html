@@ -6,8 +6,10 @@ nav: products
 crumbs: Home=index.html; Products=index.html#products; Nickel foam silencers
 -->
 
-<section class="page-hero">
-  <div class="wrap">
+<section class="page-hero page-hero--image">
+  <img class="page-hero-img" src="{{root}}images/services/foam-silencer-rings.webp" alt="" data-eager>
+  <div class="page-hero-shade"></div>
+  <div class="wrap page-hero-content">
     {{breadcrumb}}
     <h1>Nickel foam silencers for gas axial flow valves</h1>
     <p class="lead">Open-cell nickel foam silencers that reduce the noise and whistling produced by axial flow valves at gas pressure-reducing stations.</p>
@@ -32,6 +34,20 @@ crumbs: Home=index.html; Products=index.html#products; Nickel foam silencers
         <div><dt>Installation</dt><dd>Fits in the outlet closure of the valve</dd></div>
       </dl>
     </aside>
+  </div>
+</section>
+
+<section class="section section--ink" aria-labelledby="sil-how">
+  <div class="wrap noise-demo">
+    <div>
+      <canvas class="noise-canvas" width="800" height="350" data-texture="{{root}}images/projects/foam/copper-nickel-cell-structure.webp" role="img" aria-label="Animated illustration of sound waves losing strength as they pass through an open-cell nickel foam silencer"></canvas>
+      <div class="legend"><span>Valve noise in</span><span>Nickel foam silencer</span><span>Quieter outlet</span></div>
+    </div>
+    <div>
+      <h2 id="sil-how" class="related-title">Noise absorbed inside the foam</h2>
+      <p>Pressure waves from the valve travel through thousands of open cells. The very high internal surface area turns acoustic energy into heat, so far less noise leaves the outlet.</p>
+      <p class="small muted">Illustration only, not measured data.</p>
+    </div>
   </div>
 </section>
 
