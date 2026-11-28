@@ -1,0 +1,11 @@
+# Cloudflare Pages redirects. Old or mistyped URLs -> current pages.
+/cookies.html                         /privacy.html                         301
+/terms.html                           /privacy.html                         302
+/images/metalist.png                  /images/brand/og-image.png            301
+/PDF/Ni-silencers%20datasheet-2-300.pdf  /PDF/ni-silencer-datasheet-2in-class300.pdf  301
+/PDF/Ni-silencers%20datasheet-2-600.pdf  /PDF/ni-silencer-datasheet-2in-class600.pdf  301
+/PDF/Ni-silencers%20datasheet-3-300.pdf  /PDF/ni-silencer-datasheet-3in-class300.pdf  301
+/PDF/Ni-silencers%20datasheet-4-300.pdf  /PDF/ni-silencer-datasheet-4in-class300.pdf  301
+/PDF/Ni-silencers%20datasheet-4-600.pdf  /PDF/ni-silencer-datasheet-4in-class600.pdf  301
+/PDF/Ni-silencers%20datasheet-6-300.pdf  /PDF/ni-silencer-datasheet-6in-class300.pdf  301
+/PDF/Ni-silencers%20datasheet-6-600.pdf  /PDF/ni-silencer-datasheet-6in-class600.pdf  301
