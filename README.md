@@ -38,6 +38,15 @@ Each page in `src/pages/` starts with a small metadata block (title, description
 
 Save it as WebP (about 1200–1600 px wide is enough) in the right folder under `images/`, with a descriptive lower-case file name such as `images/projects/failure/steel-hook.webp`. Always write an `alt` text that describes what the image shows.
 
+## Preview link (GitHub Pages)
+
+`tools/make_preview.py` makes a review copy of the site (preview label, hidden from search engines, contact form switched off). The `gh-pages` branch holds that copy; with GitHub Pages turned on for `gh-pages`, it is served at https://novin-rahyaft.github.io/metalist_site/. To update it after changes:
+
+```sh
+python3 tools/build.py --check
+python3 tools/make_preview.py /path/to/gh-pages-checkout   # then commit and push gh-pages
+```
+
 ## Contact form
 
 The form on the home page posts JSON to `/api/contact` and uses Cloudflare Turnstile (site key in `src/pages/index.html`). The `/api/contact` endpoint is not in this repository; it must exist on the hosting side.
