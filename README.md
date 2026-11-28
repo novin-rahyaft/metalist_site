@@ -13,6 +13,7 @@ Static website for [metalistexpert.com](https://metalistexpert.com). Plain HTML,
 | `assets/css/site.css` | All styles. Colours, fonts and spacing are set as variables at the top. |
 | `assets/js/site.js` | Menu, image enlargement and the contact form. |
 | `assets/js/blog.js` | Loads blog articles from the Seotize API. |
+| `assets/js/engineering.js` | Interactive illustrations: live casting solidification simulation, steel identification demo, metal foam porosity explorer, scroll animations and counters. |
 | `assets/fonts/` | Self-hosted Montserrat (headings) and Inter (text), SIL Open Font Licence. |
 | `images/` | Optimised WebP images, grouped by section. |
 | `PDF/` | Silencer datasheets. |

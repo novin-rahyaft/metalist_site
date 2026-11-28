@@ -41,7 +41,38 @@ crumbs: Home=index.html; Services=index.html#services; Open-cell metal foams
   </div>
 </section>
 
-<section class="section section--steel" aria-labelledby="mf-gallery">
+<section class="section section--steel" aria-labelledby="mf-explore">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="mf-explore" class="related-title">Explore controlled porosity</h2>
+      <p class="muted">Drag the sliders to see how strut thickness and cell size change an open-cell structure. Our process lets us set the porosity of each part in the same way.</p>
+    </div>
+    <div class="foam-explorer">
+      <canvas width="720" height="432" role="img" aria-label="Interactive illustration of an open-cell metal foam structure"></canvas>
+      <div class="foam-controls">
+        <div>
+          <div class="foam-readout" data-foam="porosity">85%</div>
+          <p class="foam-readout-label">Porosity of this section</p>
+        </div>
+        <div class="foam-control">
+          <label for="foam-thickness">Strut thickness</label>
+          <input id="foam-thickness" type="range" min="1.5" max="12" step="0.5" value="3" data-foam="thickness">
+        </div>
+        <div class="foam-control">
+          <label for="foam-cells">Cell size</label>
+          <input id="foam-cells" type="range" min="24" max="64" step="2" value="40" data-foam="cells">
+        </div>
+        <div class="foam-metal" role="group" aria-label="Metal">
+          <button type="button" data-metal="nickel" aria-pressed="true">Nickel</button>
+          <button type="button" data-metal="copper" aria-pressed="false">Copper</button>
+        </div>
+      </div>
+    </div>
+    <p class="small muted gallery-note">Illustration of an open-cell structure. The porosity shown is the open area of this two-dimensional section.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="mf-gallery">
   <div class="wrap">
     <h2 id="mf-gallery" class="related-title">Foam components</h2>
     <ul class="gallery">
@@ -63,7 +94,7 @@ crumbs: Home=index.html; Services=index.html#services; Open-cell metal foams
   </div>
 </section>
 
-<section class="section" aria-labelledby="related-title">
+<section class="section section--steel" aria-labelledby="related-title">
   <div class="wrap">
     <h2 id="related-title" class="related-title">Products and related services</h2>
     <ul class="related">

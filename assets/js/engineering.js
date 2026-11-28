@@ -1,0 +1,483 @@
+/* Metalist Expert — interactive engineering illustrations.
+   1. Casting solidification: a small finite-difference heat-flow model with
+      latent heat, run live in the browser.
+   2. Steel identification demo: composition -> grade, cycling through samples.
+   3. Metal foam explorer: open-cell structure with adjustable porosity.
+   4. Scroll reveals and number counters.
+   All of it is progressive enhancement and respects prefers-reduced-motion. */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Run fn(visible) whenever an element enters or leaves the viewport. */
+  function onVisible(el, fn) {
+    if (!('IntersectionObserver' in window)) { fn(true); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { fn(e.isIntersecting); });
+    }, { threshold: 0.15 }).observe(el);
+  }
+
+  /* Thermal colour scale used by casting simulation software:
+     deep blue -> purple -> red -> orange -> yellow -> white */
+  var STOPS = [
+    [0.00, [26, 35, 126]], [0.22, [57, 73, 171]], [0.42, [142, 36, 170]],
+    [0.60, [229, 57, 53]], [0.78, [251, 140, 0]], [0.91, [253, 216, 53]], [1.00, [255, 253, 231]]
+  ];
+  var LUT = (function () {
+    var lut = new Uint8ClampedArray(256 * 3);
+    for (var i = 0; i < 256; i++) {
+      var t = i / 255, k = 1;
+      while (k < STOPS.length - 1 && t > STOPS[k][0]) k++;
+      var a = STOPS[k - 1], b = STOPS[k], u = (t - a[0]) / (b[0] - a[0] || 1);
+      for (var c = 0; c < 3; c++) lut[i * 3 + c] = a[1][c] + (b[1][c] - a[1][c]) * u;
+    }
+    return lut;
+  })();
+
+  /* ------------------------------------------------------------------ 1. Casting */
+  function CastingSim(fig) {
+    var canvas = fig.querySelector('canvas');
+    var status = fig.querySelector('[data-sim-status]');
+    var clock = fig.querySelector('[data-sim-time]');
+    var replay = fig.querySelector('[data-sim-replay]');
+    var ctx = canvas.getContext('2d');
+    var NX = 160, NY = 90, N = NX * NY;
+    var buf = document.createElement('canvas');
+    buf.width = NX; buf.height = NY;
+    var bctx = buf.getContext('2d');
+    var img = bctx.createImageData(NX, NY);
+
+    // material constants (normalised): solidus, liquidus, latent heat
+    var TS = 0.50, TL = 0.58, L = 0.40, POUR = 1.0;
+    var K_METAL = 0.24, K_SAND = 0.05, K_SLEEVE = 0.008;
+
+    var cavity = new Uint8Array(N);   // 1 = part of the casting cavity
+    var order = new Int32Array(N);    // fill order (distance from the sprue)
+    var filled = new Uint8Array(N);
+    var H = new Float32Array(N);      // enthalpy (metal) or temperature (sand)
+    var T = new Float32Array(N);
+    var Tn = new Float32Array(N);
+    var maxOrder = 0;
+
+    function rect(x0, y0, x1, y1) {
+      for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) cavity[y * NX + x] = 1;
+    }
+    // A flanged hub with a central boss, a riser above it, and a sprue + runner.
+    rect(17, 8, 33, 13);    // pouring cup
+    rect(22, 13, 29, 70);   // sprue
+    rect(22, 65, 50, 71);   // runner
+    rect(47, 58, 143, 67);  // flange (thin section)
+    rect(82, 44, 108, 72);  // boss (thick section)
+    rect(76, 12, 114, 44);  // riser (feeds the boss)
+    // insulating sleeve around the riser keeps it liquid longest
+    var sleeve = new Uint8Array(N);
+    (function () {
+      for (var y = 8; y < 44; y++) for (var x = 72; x < 118; x++) {
+        var i = y * NX + x;
+        if (!cavity[i] && (x < 76 || x >= 114 || y < 12)) sleeve[i] = 1;
+      }
+    })();
+
+    // fill order: breadth-first from the pouring cup
+    (function () {
+      order.fill(-1);
+      var q = [], head = 0;
+      for (var x = 17; x < 33; x++) { var s = 8 * NX + x; order[s] = 0; q.push(s); }
+      while (head < q.length) {
+        var i = q[head++], cx = i % NX, cy = (i / NX) | 0;
+        var nb = [[cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]];
+        for (var n = 0; n < 4; n++) {
+          var nx = nb[n][0], ny = nb[n][1];
+          if (nx < 0 || ny < 0 || nx >= NX || ny >= NY) continue;
+          var j = ny * NX + nx;
+          if (!cavity[j] || order[j] !== -1) continue;
+          // metal runs down first, then fills from the bottom up
+          order[j] = order[i] + (ny < cy ? 3 : 1);
+          q.push(j);
+        }
+      }
+      for (var k = 0; k < N; k++) if (order[k] > maxOrder) maxOrder = order[k];
+    })();
+
+    // outline of the cavity, built once
+    var outline = new Path2D();
+    for (var oy = 1; oy < NY - 1; oy++) {
+      for (var ox = 1; ox < NX - 1; ox++) {
+        if (!cavity[oy * NX + ox]) continue;
+        if (!cavity[oy * NX + ox + 1]) { outline.moveTo(ox + 1, oy); outline.lineTo(ox + 1, oy + 1); }
+        if (!cavity[oy * NX + ox - 1]) { outline.moveTo(ox, oy); outline.lineTo(ox, oy + 1); }
+        if (!cavity[(oy + 1) * NX + ox]) { outline.moveTo(ox, oy + 1); outline.lineTo(ox + 1, oy + 1); }
+        if (!cavity[(oy - 1) * NX + ox]) { outline.moveTo(ox, oy); outline.lineTo(ox + 1, oy); }
+      }
+    }
+
+    function tempFromH(h) {
+      if (h >= TL + L) return h - L;
+      if (h <= TS) return h;
+      return TS + (h - TS) * (TL - TS) / (TL + L - TS);
+    }
+    function solidFraction(h) {
+      if (h >= TL + L) return 0;
+      if (h <= TS) return 1;
+      return (TL + L - h) / (TL + L - TS);
+    }
+
+    var front, simTime, phase, holdUntil, running = false, visible = false, raf = 0;
+
+    function reset() {
+      filled.fill(0);
+      for (var i = 0; i < N; i++) { H[i] = 0.08; T[i] = 0.08; }
+      front = 0; simTime = 0; phase = 'pour'; holdUntil = 0;
+    }
+
+    function step() {
+      var i, x, y, k, kc, sum;
+      // pouring: cells within the moving fill front become liquid metal
+      if (phase === 'pour') {
+        for (i = 0; i < N; i++) {
+          if (cavity[i] && !filled[i] && order[i] <= front) { filled[i] = 1; H[i] = POUR + L; T[i] = POUR; }
+        }
+        if (front > maxOrder) phase = 'cool';
+      }
+      // explicit heat conduction between neighbouring cells
+      for (y = 1; y < NY - 1; y++) {
+        for (x = 1; x < NX - 1; x++) {
+          i = y * NX + x;
+          var mi = filled[i];
+          kc = mi ? K_METAL : (sleeve[i] ? K_SLEEVE : K_SAND);
+          sum = 0;
+          var nbs = [i - 1, i + 1, i - NX, i + NX];
+          for (var n = 0; n < 4; n++) {
+            var j = nbs[n];
+            k = Math.min(kc, filled[j] ? K_METAL : (sleeve[j] ? K_SLEEVE : K_SAND));
+            if (cavity[j] && !filled[j]) k = 0.002; // empty cavity: air gap
+            sum += k * (T[j] - T[i]);
+          }
+          Tn[i] = sum;
+        }
+      }
+      for (i = 0; i < N; i++) {
+        var yy = (i / NX) | 0, xx = i % NX;
+        if (yy === 0 || xx === 0 || yy === NY - 1 || xx === NX - 1) { T[i] = 0.06; H[i] = 0.06; continue; }
+        if (filled[i]) { H[i] += Tn[i]; T[i] = tempFromH(H[i]); }
+        else if (!cavity[i]) { H[i] += Tn[i] * 1.6; T[i] = H[i]; }
+      }
+    }
+
+    function draw() {
+      var d = img.data, liquid = 0, metal = 0;
+      for (var i = 0; i < N; i++) {
+        var p = i * 4, r, g, b;
+        if (filled[i]) {
+          metal++;
+          var fs = solidFraction(H[i]);
+          if (fs < 0.999) liquid++;
+          var t = Math.max(0, Math.min(1, T[i]));
+          var li = (t * 255) | 0;
+          r = LUT[li * 3]; g = LUT[li * 3 + 1]; b = LUT[li * 3 + 2];
+          var shade = 1 - 0.18 * fs; // solid metal slightly darker than liquid
+          r *= shade; g *= shade; b *= shade;
+        } else if (cavity[i]) {
+          r = 14; g = 20; b = 28;
+        } else if (sleeve[i]) {
+          r = 58; g = 52; b = 48;
+        } else {
+          // moulding sand, warming slightly as heat flows in
+          var w = Math.max(0, Math.min(1, (T[i] - 0.06) * 1.6));
+          r = 30 + w * 70; g = 37 + w * 26; b = 46 + w * 4;
+        }
+        d[p] = r; d[p + 1] = g; d[p + 2] = b; d[p + 3] = 255;
+      }
+      bctx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+      // outline the casting so its shape reads before it is filled
+      ctx.save();
+      ctx.scale(canvas.width / NX, canvas.height / NY);
+      ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+      ctx.lineWidth = 1.2 * NX / canvas.width;
+      ctx.stroke(outline);
+      // solidification front: boundary between solid and liquid metal
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      for (var fy = 1; fy < NY - 1; fy++) {
+        for (var fx = 1; fx < NX - 1; fx++) {
+          var fi = fy * NX + fx;
+          if (!filled[fi] || solidFraction(H[fi]) >= 0.5) continue;
+          if ((filled[fi - 1] && solidFraction(H[fi - 1]) >= 0.5) || (filled[fi + 1] && solidFraction(H[fi + 1]) >= 0.5) ||
+              (filled[fi - NX] && solidFraction(H[fi - NX]) >= 0.5) || (filled[fi + NX] && solidFraction(H[fi + NX]) >= 0.5)) {
+            ctx.fillRect(fx + 0.3, fy + 0.3, 0.4, 0.4);
+          }
+        }
+      }
+      ctx.restore();
+      return { liquid: liquid, metal: metal };
+    }
+
+    function updateText(st) {
+      var solidPct = st.metal ? Math.round(100 * (1 - st.liquid / st.metal)) : 0;
+      if (clock) clock.textContent = 't = ' + simTime.toFixed(0) + ' s';
+      if (!status) return;
+      if (phase === 'pour') status.textContent = 'Pouring: molten metal fills the mould';
+      else if (phase === 'cool') {
+        var stage = solidPct < 40 ? 'thin sections freeze first' : solidPct < 75 ? 'solidification moves towards the riser' : 'the riser feeds the last liquid metal';
+        status.textContent = 'Solidifying: ' + solidPct + '% solid, ' + stage;
+      }
+      else status.textContent = 'Solidified: the riser freezes last, so it can feed the casting';
+    }
+
+    var lastNow = 0;
+    var POUR_SECONDS = 2.6, STEPS_PER_SECOND = 1050, STEP_SECONDS = 0.04;
+    function frame(now) {
+      if (!running) return;
+      var dt = lastNow ? Math.min(0.05, (now - lastNow) / 1000) : 0.016;
+      lastNow = now;
+      if (phase === 'done') {
+        if (now > holdUntil) reset();
+      } else {
+        if (phase === 'pour') front += dt * maxOrder / POUR_SECONDS;
+        var n = Math.round(dt * STEPS_PER_SECOND);
+        for (var s = 0; s < n; s++) step();
+        simTime += n * STEP_SECONDS;
+      }
+      var st = draw();
+      if (phase === 'cool' && st.liquid === 0) { phase = 'done'; holdUntil = now + 4000; }
+      updateText(st);
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start() { if (!running && visible) { running = true; lastNow = 0; raf = requestAnimationFrame(frame); } }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    reset();
+    if (reduceMotion) {
+      // one still frame, part-way through solidification
+      phase = 'pour';
+      while (phase === 'pour') { front += 4; step(); }
+      for (var n = 0; n < 2600; n++) step();
+      simTime = 180; phase = 'cool';
+      updateText(draw());
+      if (replay) replay.hidden = false;
+    } else {
+      draw();
+      onVisible(fig, function (v) { visible = v; if (v) start(); else stop(); });
+    }
+    if (replay) replay.addEventListener('click', function () { reset(); visible = true; start(); });
+  }
+
+  /* ------------------------------------------------------------------ 2. Steel ID */
+  var STEELS = [
+    { c: { C: 0.41, Si: 0.25, Mn: 0.75, Cr: 1.05, Ni: 0.10, Mo: 0.22 }, grade: 'EN 42CrMo4', num: '1.7225', eq: 'AISI/SAE 4140, JIS SCM440', note: 'Quenched and tempered alloy steel' },
+    { c: { C: 0.04, Si: 0.45, Mn: 1.30, Cr: 18.20, Ni: 8.10, Mo: 0.20 }, grade: 'EN X5CrNi18-10', num: '1.4301', eq: 'AISI 304, JIS SUS304', note: 'Austenitic stainless steel' },
+    { c: { C: 0.45, Si: 0.25, Mn: 0.70, Cr: 0.10, Ni: 0.08, Mo: 0.02 }, grade: 'EN C45', num: '1.0503', eq: 'AISI/SAE 1045, JIS S45C', note: 'Medium-carbon engineering steel' },
+    { c: { C: 1.00, Si: 0.25, Mn: 0.35, Cr: 1.45, Ni: 0.10, Mo: 0.03 }, grade: 'EN 100Cr6', num: '1.3505', eq: 'AISI 52100, JIS SUJ2', note: 'Bearing steel' },
+    { c: { C: 0.02, Si: 0.50, Mn: 1.40, Cr: 16.90, Ni: 10.20, Mo: 2.10 }, grade: 'EN X2CrNiMo17-12-2', num: '1.4404', eq: 'AISI 316L, JIS SUS316L', note: 'Molybdenum stainless steel' }
+  ];
+
+  function SteelDemo(box) {
+    var vals = {};
+    box.querySelectorAll('[data-el]').forEach(function (el) { vals[el.getAttribute('data-el')] = el; });
+    var gradeEl = box.querySelector('[data-out="grade"]');
+    var eqEl = box.querySelector('[data-out="eq"]');
+    var noteEl = box.querySelector('[data-out="note"]');
+    var result = box.querySelector('.readout-result');
+    var buttons = Array.prototype.slice.call(box.querySelectorAll('[data-sample]'));
+    var idx = 0, timer = 0, visible = false, userPicked = false;
+
+    function fmt(v) { return v >= 10 ? v.toFixed(1) : v.toFixed(2); }
+    function setButtons() {
+      buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === idx)); });
+    }
+    function show(n) {
+      var from = STEELS[idx].c, to = STEELS[n].c;
+      idx = n; setButtons();
+      box.classList.add('is-scanning');
+      result.classList.add('is-pending');
+      var t0 = performance.now(), dur = reduceMotion ? 0 : 700;
+      function tick(now) {
+        var u = dur ? Math.min(1, (now - t0) / dur) : 1;
+        var e = 1 - Math.pow(1 - u, 3);
+        Object.keys(vals).forEach(function (k) { vals[k].textContent = fmt(from[k] + (to[k] - from[k]) * e); });
+        if (u < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      setTimeout(function () {
+        var s = STEELS[n];
+        gradeEl.innerHTML = s.grade + ' <span>(' + s.num + ')</span>';
+        eqEl.textContent = s.eq;
+        if (noteEl) noteEl.textContent = s.note;
+        box.classList.remove('is-scanning');
+        result.classList.remove('is-pending');
+      }, reduceMotion ? 0 : 1100);
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (!visible || userPicked || reduceMotion) return;
+      timer = setTimeout(function () { show((idx + 1) % STEELS.length); schedule(); }, 4200);
+    }
+    buttons.forEach(function (b, n) {
+      b.addEventListener('click', function () { userPicked = true; clearTimeout(timer); show(n); });
+    });
+    setButtons();
+    onVisible(box, function (v) { visible = v; schedule(); });
+  }
+
+  /* ------------------------------------------------------------------ 3. Foam */
+  function FoamExplorer(box) {
+    var canvas = box.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
+    var thick = box.querySelector('[data-foam="thickness"]');
+    var size = box.querySelector('[data-foam="cells"]');
+    var out = box.querySelector('[data-foam="porosity"]');
+    var metalBtns = box.querySelectorAll('[data-metal]');
+    var W = 300, Hh = 180;
+    var buf = document.createElement('canvas'); buf.width = W; buf.height = Hh;
+    var bctx = buf.getContext('2d');
+    var img = bctx.createImageData(W, Hh);
+    var metal = 'nickel';
+    var COLORS = { nickel: [[70, 76, 86], [214, 220, 228]], copper: [[92, 42, 18], [240, 160, 104]] };
+    var phase = 0;
+
+    function rand(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+    // Two layers of cells: a sharp front layer and a dimmer layer behind it, for depth.
+    function Layer(scale, salt) { this.scale = scale; this.salt = salt; }
+    Layer.prototype.make = function (base) {
+      var c = this.cell = base * this.scale;
+      var cols = this.cols = Math.ceil(W / c) + 2, rows = Math.ceil(Hh / c) + 2, n = cols * rows, k = 0;
+      this.bx = new Float32Array(n); this.by = new Float32Array(n); this.ph = new Float32Array(n);
+      this.sx = new Float32Array(n); this.sy = new Float32Array(n);
+      for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++, k++) {
+        this.bx[k] = (gx - 1 + 0.12 + 0.76 * rand(k * 3 + 1 + this.salt)) * c;
+        this.by[k] = (gy - 1 + 0.12 + 0.76 * rand(k * 3 + 2 + this.salt)) * c;
+        this.ph[k] = rand(k * 3 + 3 + this.salt) * 6.283;
+      }
+    };
+    Layer.prototype.move = function (phase, amount) {
+      for (var k = 0; k < this.bx.length; k++) {
+        this.sx[k] = this.bx[k] + Math.cos(phase + this.ph[k]) * amount * this.cell;
+        this.sy[k] = this.by[k] + Math.sin(phase + this.ph[k]) * amount * this.cell;
+      }
+    };
+    // returns how far inside a strut the point is (0..1), or -1 if in open space
+    Layer.prototype.strut = function (x, y, t) {
+      var c = this.cell, cols = this.cols, gx = Math.floor(x / c) + 1, gy = Math.floor(y / c) + 1;
+      var d1 = 1e9, d2 = 1e9, d3 = 1e9, sx = this.sx, sy = this.sy;
+      for (var oy = -1; oy <= 1; oy++) {
+        var row = (gy + oy) * cols;
+        for (var ox = -1; ox <= 1; ox++) {
+          var j = row + gx + ox, dx = x - sx[j], dy = y - sy[j], dd = dx * dx + dy * dy;
+          if (dd < d1) { d3 = d2; d2 = d1; d1 = dd; } else if (dd < d2) { d3 = d2; d2 = dd; } else if (dd < d3) d3 = dd;
+        }
+      }
+      var r1 = Math.sqrt(d1), edge = Math.sqrt(d2) - r1, node = Math.sqrt(d3) - r1;
+      // struts thicken where they meet (Plateau borders), as in real open-cell foams
+      var tt = t * (1 + 0.9 * Math.max(0, 1 - node / (t * 2.5)));
+      return edge < tt ? 1 - edge / tt : -1;
+    };
+    var front = new Layer(1, 0), back = new Layer(0.72, 977);
+
+    function makeSeeds() {
+      // the canvas is computed at 300 px; slider values are for a 600 px wide view
+      var base = Number(size.value) / 2;
+      front.make(base); back.make(base);
+    }
+    function render() {
+      var t = Number(thick.value) / 2, d = img.data, solid = 0;
+      var col = COLORS[metal], drift = reduceMotion ? 0 : 0.035;
+      front.move(phase, drift); back.move(phase * 0.8 + 1, drift);
+      for (var y = 0; y < Hh; y++) {
+        for (var x = 0; x < W; x++) {
+          var p = (y * W + x) * 4, u = front.strut(x, y, t), lit, r, g, b;
+          if (u >= 0) {
+            solid++;
+            lit = 0.32 + 0.68 * u * u;
+            r = col[0][0] + (col[1][0] - col[0][0]) * lit;
+            g = col[0][1] + (col[1][1] - col[0][1]) * lit;
+            b = col[0][2] + (col[1][2] - col[0][2]) * lit;
+          } else {
+            var v = back.strut(x, y, t * 0.8);
+            if (v >= 0) {
+              lit = (0.18 + 0.32 * v * v);
+              r = 14 + col[1][0] * lit * 0.55; g = 18 + col[1][1] * lit * 0.55; b = 24 + col[1][2] * lit * 0.55;
+            } else { r = 11; g = 14; b = 19; }
+          }
+          d[p] = r; d[p + 1] = g; d[p + 2] = b; d[p + 3] = 255;
+        }
+      }
+      bctx.putImageData(img, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(buf, 0, 0, canvas.width, canvas.height);
+      out.textContent = Math.round(100 * (1 - solid / (W * Hh))) + '%';
+    }
+    var raf = 0, running = false, visible = false, last = 0;
+    function loop(now) {
+      if (!running) return;
+      if (now - last > 100) { phase += 0.05; render(); last = now; }
+      raf = requestAnimationFrame(loop);
+    }
+    thick.addEventListener('input', render);
+    size.addEventListener('input', function () { makeSeeds(); render(); });
+    metalBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        metal = b.getAttribute('data-metal');
+        metalBtns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        render();
+      });
+    });
+    makeSeeds(); render();
+    if (!reduceMotion) {
+      onVisible(box, function (v) {
+        visible = v;
+        if (v && !running) { running = true; raf = requestAnimationFrame(loop); }
+        if (!v) { running = false; cancelAnimationFrame(raf); }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------ 4. Reveal + count */
+  function setupReveal() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var selectors = '.section-head, .service, .ai-intro > *, .ai-project, .ai-closing > *, .work-item, .product, .person, .related li, .gallery li, .facts, .prose > h2, .label-list li, .objective, .credentials-list > li, .contact-card, .contact-form, .sim, .foam-explorer, .table-wrap, .cta-band .wrap > *';
+    var els = Array.prototype.slice.call(document.querySelectorAll(selectors));
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) {
+      // stagger siblings in the same grid a little
+      var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(selectors); });
+      var n = sibs.indexOf(el);
+      el.style.transitionDelay = Math.min(n, 5) * 70 + 'ms';
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  }
+
+  function setupCounters() {
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var target = Number(el.getAttribute('data-count'));
+      var suffix = el.getAttribute('data-suffix') || '';
+      if (reduceMotion) { el.textContent = target + suffix; return; }
+      var done = false;
+      el.textContent = '0' + suffix;
+      onVisible(el, function (v) {
+        if (!v || done) return;
+        done = true;
+        var t0 = performance.now(), dur = 1600;
+        (function tick(now) {
+          var u = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - u, 4);
+          el.textContent = Math.round(target * e) + suffix;
+          if (u < 1) requestAnimationFrame(tick);
+        })(t0);
+      });
+    });
+  }
+
+  document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
+  document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
+  document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
+  setupCounters();
+  setupReveal();
+})();

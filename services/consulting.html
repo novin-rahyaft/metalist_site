@@ -23,7 +23,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/montserrat-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=34480e8b21">
+<link rel="stylesheet" href="../assets/css/site.css?v=ff12478f95">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://metalistexpert.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://metalistexpert.com/index.html#services"}, {"@type": "ListItem", "position": 3, "name": "Smart engineering solutions", "item": "https://metalistexpert.com/services/consulting.html"}]}</script>
 </head>
 <body>
@@ -112,21 +112,26 @@
         <p>The platform combines specialised materials engineering and metallurgical knowledge with technical databases, international material standards, and advanced artificial intelligence. A key feature of its development is the integration of accumulated industrial expertise and the practical knowledge of experienced engineers and industry specialists. This enables the system to incorporate not only scientific and technical data but also years of real-world experience in material identification, selection, and application.</p>
       </div>
       <div>
-        <div class="readout readout--light">
-          <p class="readout-label">Example input: chemical composition, wt%</p>
-          <div class="readout-row">
-            <div class="readout-cell"><span class="readout-el">C</span><span class="readout-val">0.41</span></div>
-            <div class="readout-cell"><span class="readout-el">Si</span><span class="readout-val">0.25</span></div>
-            <div class="readout-cell"><span class="readout-el">Mn</span><span class="readout-val">0.75</span></div>
-            <div class="readout-cell"><span class="readout-el">Cr</span><span class="readout-val">1.05</span></div>
-            <div class="readout-cell"><span class="readout-el">Mo</span><span class="readout-val">0.22</span></div>
+        <div class="readout readout--light" data-steel-demo>
+            <div class="readout-head">
+              <p class="readout-label">Example input: chemical composition, wt%</p>
+              <div class="readout-samples" role="group" aria-label="Example samples"><button type="button" data-sample aria-label="Sample 1">1</button><button type="button" data-sample aria-label="Sample 2">2</button><button type="button" data-sample aria-label="Sample 3">3</button><button type="button" data-sample aria-label="Sample 4">4</button><button type="button" data-sample aria-label="Sample 5">5</button></div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-cell"><span class="readout-el">C</span><span class="readout-val" data-el="C">0.41</span></div>
+              <div class="readout-cell"><span class="readout-el">Si</span><span class="readout-val" data-el="Si">0.25</span></div>
+              <div class="readout-cell"><span class="readout-el">Mn</span><span class="readout-val" data-el="Mn">0.75</span></div>
+              <div class="readout-cell"><span class="readout-el">Cr</span><span class="readout-val" data-el="Cr">1.05</span></div>
+              <div class="readout-cell"><span class="readout-el">Ni</span><span class="readout-val" data-el="Ni">0.10</span></div>
+              <div class="readout-cell"><span class="readout-el">Mo</span><span class="readout-val" data-el="Mo">0.22</span></div>
+            </div>
+            <dl class="readout-result">
+              <dt>Identified grade</dt><dd data-out="grade">EN 42CrMo4 <span>(1.7225)</span></dd>
+              <dt>Equivalents</dt><dd data-out="eq">AISI/SAE 4140, JIS SCM440</dd>
+              <dt>Steel type</dt><dd class="readout-note" data-out="note">Quenched and tempered alloy steel</dd>
+            </dl>
+            <p class="readout-caption">An illustrative example of the data the platform works with. Select a sample to try another steel.</p>
           </div>
-          <dl class="readout-result">
-            <dt>Identified grade</dt><dd>EN 42CrMo4 <span>(1.7225)</span></dd>
-            <dt>Equivalents</dt><dd>AISI/SAE 4140, JIS SCM440</dd>
-          </dl>
-          <p class="readout-caption">An illustrative example of the data the platform works with.</p>
-        </div>
         <div class="facts">
           <h3>What the platform analyses</h3>
           <ul>
@@ -179,6 +184,17 @@
       </aside>
     </div>
 
+    <div class="sim-wide mt-block">
+        <figure class="sim" data-sim="casting">
+          <div class="sim-stage">
+            <canvas width="768" height="432" role="img" aria-label="Animated illustration of molten metal filling a mould and solidifying, coloured by temperature"></canvas>
+            <div class="sim-legend"><span>Cold</span><i></i><span>Hot</span></div>
+            <div class="sim-hud"><span class="sim-status" data-sim-status>Pouring: molten metal fills the mould</span><span class="sim-time" data-sim-time></span></div>
+            <button class="btn btn--primary sim-replay" type="button" data-sim-replay hidden>Play the simulation</button>
+          </div>
+          <figcaption>Live illustration: heat flow and solidification in a flanged casting with a riser, calculated in your browser. The AI platform is being built to produce results like this for real parts in seconds.</figcaption>
+        </figure>
+    </div>
     <ul class="gallery gallery--contain mt-block">
       <li><figure><a class="zoom" href="../images/projects/casting/wheel-hub-1.webp"><img src="../images/projects/casting/wheel-hub-1.webp" alt="Temperature distribution in four wheel hub castings sharing one gating system" width="1274" height="672" loading="lazy" decoding="async"></a><figcaption><strong>Heat transfer in a multi-cavity mould</strong><span>Four cast iron wheel hubs and their shared gating system</span></figcaption></figure></li>
       <li><figure><a class="zoom" href="../images/projects/casting/steel-yoke-1.webp"><img src="../images/projects/casting/steel-yoke-1.webp" alt="Feeding layout of a steel yoke casting with exothermic sleeves and chills" width="1006" height="494" loading="lazy" decoding="async"></a><figcaption><strong>Gating and risering design</strong><span>Exothermic sleeves and chills placed on a steel yoke casting</span></figcaption></figure></li>
@@ -261,5 +277,6 @@
   </div>
 </footer>
 <script src="../assets/js/site.js?v=08f773ddb4" defer></script>
+<script src="../assets/js/engineering.js?v=c1abdb1e7c" defer></script>
 </body>
 </html>

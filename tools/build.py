@@ -166,7 +166,7 @@ def mark_current(header, rel_path, root):
 def asset_versions():
     """Short content hashes so browsers fetch CSS/JS again whenever they change."""
     versions = {}
-    for rel in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/blog.js'):
+    for rel in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/blog.js', 'assets/js/engineering.js'):
         with open(os.path.join(ROOT, rel), 'rb') as f:
             versions[rel] = hashlib.sha1(f.read()).hexdigest()[:10]
     return versions

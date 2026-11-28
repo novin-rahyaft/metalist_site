@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/montserrat-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=34480e8b21">
+<link rel="stylesheet" href="assets/css/site.css?v=ff12478f95">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Metalist Expert Ltd","alternateName":"Metalist","url":"https://metalistexpert.com/","logo":"https://metalistexpert.com/images/brand/metalist-logo.png","email":"info@metalistexpert.com","telephone":"+44 7474 546952","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"},"identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"16499644"},"sameAs":["https://www.linkedin.com/company/108234867/"],"knowsAbout":["Materials engineering","Metallurgy","Failure analysis","Remaining life assessment","Casting simulation","Open-cell metal foams","Artificial intelligence in engineering"]}</script>
 </head>
 <body class="has-hero">
@@ -139,12 +139,12 @@
 
 <section class="credentials" aria-label="Track record">
   <div class="wrap">
-    <dl class="credentials-list">
-      <div><dt>100+ failure investigations</dt><dd>Fracture, fatigue, creep and corrosion</dd></div>
-      <div><dt>Hundreds of casting simulations</dt><dd>Steel, cast iron and aluminium</dd></div>
-      <div><dt>Patented foam process</dt><dd>Nickel and copper, any porosity</dd></div>
-      <div><dt>WIPO gold medal</dt><dd>For simulation software developed by our team</dd></div>
-    </dl>
+    <ul class="credentials-list">
+      <li><span class="count" data-count="100" data-suffix="+">100+</span><span class="cred-label">Failure investigations completed</span></li>
+      <li><span class="count" data-count="500" data-suffix="+">500+</span><span class="cred-label">Papers published by our team</span></li>
+      <li><span class="count" data-count="50" data-suffix="+">50+</span><span class="cred-label">Years of research and industrial projects</span></li>
+      <li><span class="count">WIPO</span><span class="cred-label">Gold medal for simulation software developed by our team</span></li>
+    </ul>
   </div>
 </section>
 
@@ -213,28 +213,39 @@
     <div class="ai-projects">
       <article class="ai-project">
         <h3>AI-Based Steel Alloy Identification</h3>
-        <div class="readout">
-          <p class="readout-label">Example input: chemical composition, wt%</p>
-          <div class="readout-row">
-            <div class="readout-cell"><span class="readout-el">C</span><span class="readout-val">0.41</span></div>
-            <div class="readout-cell"><span class="readout-el">Si</span><span class="readout-val">0.25</span></div>
-            <div class="readout-cell"><span class="readout-el">Mn</span><span class="readout-val">0.75</span></div>
-            <div class="readout-cell"><span class="readout-el">Cr</span><span class="readout-val">1.05</span></div>
-            <div class="readout-cell"><span class="readout-el">Mo</span><span class="readout-val">0.22</span></div>
+        <div class="readout" data-steel-demo>
+            <div class="readout-head">
+              <p class="readout-label">Example input: chemical composition, wt%</p>
+              <div class="readout-samples" role="group" aria-label="Example samples"><button type="button" data-sample aria-label="Sample 1">1</button><button type="button" data-sample aria-label="Sample 2">2</button><button type="button" data-sample aria-label="Sample 3">3</button><button type="button" data-sample aria-label="Sample 4">4</button><button type="button" data-sample aria-label="Sample 5">5</button></div>
+            </div>
+            <div class="readout-row">
+              <div class="readout-cell"><span class="readout-el">C</span><span class="readout-val" data-el="C">0.41</span></div>
+              <div class="readout-cell"><span class="readout-el">Si</span><span class="readout-val" data-el="Si">0.25</span></div>
+              <div class="readout-cell"><span class="readout-el">Mn</span><span class="readout-val" data-el="Mn">0.75</span></div>
+              <div class="readout-cell"><span class="readout-el">Cr</span><span class="readout-val" data-el="Cr">1.05</span></div>
+              <div class="readout-cell"><span class="readout-el">Ni</span><span class="readout-val" data-el="Ni">0.10</span></div>
+              <div class="readout-cell"><span class="readout-el">Mo</span><span class="readout-val" data-el="Mo">0.22</span></div>
+            </div>
+            <dl class="readout-result">
+              <dt>Identified grade</dt><dd data-out="grade">EN 42CrMo4 <span>(1.7225)</span></dd>
+              <dt>Equivalents</dt><dd data-out="eq">AISI/SAE 4140, JIS SCM440</dd>
+              <dt>Steel type</dt><dd class="readout-note" data-out="note">Quenched and tempered alloy steel</dd>
+            </dl>
+            <p class="readout-caption">An illustrative example of the data the platform works with. Select a sample to try another steel.</p>
           </div>
-          <dl class="readout-result">
-            <dt>Identified grade</dt><dd>EN 42CrMo4 <span>(1.7225)</span></dd>
-            <dt>Equivalents</dt><dd>AISI/SAE 4140, JIS SCM440</dd>
-          </dl>
-          <p class="readout-caption">An illustrative example of the data the platform works with.</p>
-        </div>
         <p>An intelligent platform for identifying steel grades and their corresponding international material standards through the analysis of chemical composition, material properties, and technical data.</p>
         <a class="text-link" href="services/consulting.html#steel-identification">More about steel alloy identification</a>
       </article>
       <article class="ai-project">
         <h3>AI-Powered Casting Simulation</h3>
-        <figure>
-          <img src="images/projects/casting/steel-yoke-3.webp" alt="Temperature distribution in a steel yoke casting during solidification, with chills marked" width="957" height="398" loading="lazy" decoding="async">
+        <figure class="sim" data-sim="casting">
+          <div class="sim-stage">
+            <canvas width="768" height="432" role="img" aria-label="Animated illustration of molten metal filling a mould and solidifying, coloured by temperature"></canvas>
+            <div class="sim-legend"><span>Cold</span><i></i><span>Hot</span></div>
+            <div class="sim-hud"><span class="sim-status" data-sim-status>Pouring: molten metal fills the mould</span><span class="sim-time" data-sim-time></span></div>
+            <button class="btn btn--primary sim-replay" type="button" data-sim-replay hidden>Play the simulation</button>
+          </div>
+          <figcaption>Live illustration: heat flow and solidification in a flanged casting with a riser, calculated in your browser.</figcaption>
         </figure>
         <p>An advanced platform combining AI-driven computational methods and decentralised data processing to accelerate the simulation of heat transfer and molten metal flow in casting processes, as well as to enable the intelligent design and optimisation of gating and risering systems using artificial intelligence.</p>
         <a class="text-link" href="services/consulting.html#casting-simulation">More about AI-powered casting simulation</a>
@@ -613,5 +624,6 @@
   </div>
 </footer>
 <script src="assets/js/site.js?v=08f773ddb4" defer></script>
+<script src="assets/js/engineering.js?v=c1abdb1e7c" defer></script>
 </body>
 </html>
