@@ -397,14 +397,12 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 @media (max-width: 46rem) { .product-grid { grid-template-columns: 1fr; } }
 
 /* ---------- Team ---------- */
-.team-group + .team-group { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
-.team-group > h3 { font-size: var(--step-2); padding-bottom: .6rem; border-bottom: 1px solid var(--line); margin-bottom: 1.75rem; }
 .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 3rem; align-items: start; list-style: none; padding: 0; margin: 0; }
 .person { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 1.25rem; margin: 0; align-items: start; }
 .person-photo { grid-row: 1 / span 2; }
 .person-head, .person details { grid-column: 2; }
 .person-photo { width: 8.5rem; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: var(--radius); background: var(--steel); }
-.person h4 { font-size: 1.25rem; margin-bottom: .15em; font-family: var(--font-display); }
+.person h3 { font-size: 1.25rem; margin-bottom: .15em; }
 .person-role { color: var(--heat); font-weight: 600; margin: 0 0 .5rem; line-height: 1.35; }
 .person-summary { color: var(--slate); margin-bottom: .6rem; font-size: 1.0625rem; line-height: 1.5; }
 .person details { font-size: 1.0625rem; }
