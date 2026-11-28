@@ -1,0 +1,41 @@
+<!--meta
+title: Blog | Metalist Expert
+description: Articles on materials engineering, failure analysis, casting design and simulation, metal foam technology and AI in engineering, from the Metalist Expert team.
+nav: blog
+crumbs: Home=index.html; Blog
+-->
+
+<section class="page-hero">
+  <div class="wrap">
+    {{breadcrumb}}
+    <h1>Engineering insights</h1>
+    <p class="lead">Articles on materials engineering, failure analysis, casting design and metal foam technology.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div id="blog-state" class="blog-state" role="status" aria-live="polite">
+      <p>Loading articles…</p>
+      <noscript><p>Turn on JavaScript to read our articles.</p></noscript>
+    </div>
+    <ul id="blog-grid" class="blog-grid"></ul>
+    <nav id="blog-pagination" class="pagination" aria-label="Blog pages"></nav>
+  </div>
+</section>
+
+<dialog id="article-dialog" class="article-dialog" aria-labelledby="article-title">
+  <div class="article-dialog-head">
+    <p>Metalist Expert blog</p>
+    <button id="article-close" class="article-dialog-close" type="button">Close</button>
+  </div>
+  <article class="article-dialog-body">
+    <h1 id="article-title"></h1>
+    <time id="article-date" class="muted"></time>
+    <div id="article-images" class="article-images"></div>
+    <div id="article-body" class="article-content"></div>
+    <div id="article-related" class="article-related"></div>
+  </article>
+</dialog>
+
+<script src="{{root}}assets/js/blog.js" defer></script>

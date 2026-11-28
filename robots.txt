@@ -1,131 +1,31 @@
-# Robots.txt for Metalist Materials Engineering
 # https://metalistexpert.com/robots.txt
 
 User-agent: *
 Allow: /
-
-# Disallow private/admin areas (if any exist)
-Disallow: /admin/
-Disallow: /private/
-Disallow: /.well-known/
 Disallow: /api/
-Disallow: /cgi-bin/
-Disallow: /tmp/
-Disallow: /logs/
+Disallow: /src/
+Disallow: /tools/
 
-# Allow all crawlers to access main content
-Allow: /services/
-Allow: /projects/
-Allow: /products/
-Allow: /images/
-Allow: /css/
-Allow: /js/
-
-# Crawl delay (optional, helps with server load)
-Crawl-delay: 1
-
-# Sitemap location
-Sitemap: https://metalistexpert.com/sitemap.xml
-
-# Additional sitemaps for different content types
-Sitemap: https://metalistexpert.com/sitemap-services.xml
-Sitemap: https://metalistexpert.com/sitemap-projects.xml
-Sitemap: https://metalistexpert.com/sitemap-images.xml
-
-# Common search engines
-User-agent: Googlebot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Slurp
-Allow: /
-Crawl-delay: 1
-
-User-agent: DuckDuckBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: Baiduspider
-Allow: /
-Crawl-delay: 1
-
-User-agent: YandexBot
-Allow: /
-Crawl-delay: 1
-
-User-agent: facebookexternalhit
-Allow: /
-Crawl-delay: 1
-
-User-agent: Twitterbot
-Allow: /
-Crawl-delay: 1
-
-User-agent: LinkedInBot
-Allow: /
-Crawl-delay: 1
-
-# Block problematic bots
+# SEO crawlers (kept from the previous site policy)
 User-agent: SemrushBot
-Disallow: /
-
 User-agent: AhrefsBot
-Disallow: /
-
 User-agent: MJ12bot
-Disallow: /
-
 User-agent: DotBot
-Disallow: /
-
 User-agent: BLEXBot
 Disallow: /
 
-# Block AI training bots
+# AI training crawlers (kept from the previous site policy; review if you want
+# AI search tools to be able to read and cite the site)
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ChatGPT-User
-Disallow: /
-
 User-agent: CCBot
-Disallow: /
-
 User-agent: anthropic-ai
-Disallow: /
-
 User-agent: Claude-Web
 Disallow: /
 
-# Block archive bots
+# Archive crawlers
 User-agent: ia_archiver
-Disallow: /
-
 User-agent: archive.org_bot
 Disallow: /
 
-# Block social media bots that don't need full access
-User-agent: facebookexternalhit
-Crawl-delay: 2
-
-User-agent: Twitterbot
-Crawl-delay: 2
-
-# Block aggressive crawlers
-User-agent: *
-Disallow: /admin/
-Disallow: /private/
-Disallow: /.well-known/
-Disallow: /api/
-Disallow: /cgi-bin/
-Disallow: /tmp/
-Disallow: /logs/
-Disallow: /backup/
-Disallow: /old/
-Disallow: /test/
-Disallow: /dev/
-Disallow: /staging/
+Sitemap: https://metalistexpert.com/sitemap.xml
