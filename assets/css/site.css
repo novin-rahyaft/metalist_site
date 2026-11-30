@@ -250,6 +250,32 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .slide-img--low { object-position: 50% 78%; }
 .slide--render { background: #000; }
 .slide--render .slide-img { object-fit: contain; object-position: 85% 50%; padding: 7rem 4vw 7rem 52%; transform: none; transition: none; }
+.slide--render-xl { background: #000; }
+.slide--render-xl .slide-img { object-fit: contain; object-position: 70% 55%; padding: calc(var(--header-h) + 1.5rem) 4vw 5.5rem max(38%, calc(var(--gutter) + 36rem)); }
+.slide--render-xl .slide-shade { background: linear-gradient(0deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 30%); }
+
+/* First slide: real screenshots of the AI steel identification platform */
+.slide--app {
+  background:
+    radial-gradient(56rem 36rem at 74% 48%, rgba(255,122,51,.09), transparent 62%),
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 48px 48px,
+    #070b10;
+}
+.app-stage { position: absolute; top: calc(var(--header-h) + 3rem); bottom: 7.5rem; left: max(40%, calc(var(--gutter) + 36rem)); right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); display: flex; align-items: center; }
+.app-frame { position: relative; width: 100%; margin: 0; border-radius: 10px; overflow: hidden; background: #f4f3ef; box-shadow: 0 40px 90px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.1); }
+.app-frame-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px; background: #e4e2dc; border-bottom: 1px solid #d6d3cc; }
+.app-frame-bar span { width: 10px; height: 10px; border-radius: 50%; background: #c6c2ba; }
+.app-frame picture { display: block; }
+.app-frame img { width: 100%; height: auto; padding-top: 1rem; }
+.app-shot { position: relative; width: 100%; }
+.app-card { position: absolute; right: 12%; bottom: -14%; width: 44%; margin: 0; padding: .6rem .6rem .2rem; border-radius: 10px; background: #f4f3ef; box-shadow: 0 30px 70px -18px rgba(0,0,0,.75), 0 0 0 1px rgba(0,0,0,.06); }
+.app-card img { width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .app-frame { opacity: 0; transform: translateX(48px); transition: opacity .9s ease .15s, transform 1.2s cubic-bezier(.2,.7,.2,1) .15s; }
+  .app-card { opacity: 0; transform: translateY(36px); transition: opacity .8s ease .85s, transform 1.1s cubic-bezier(.2,.7,.2,1) .85s; }
+  .slide.is-active .app-frame, .slide.is-active .app-card { opacity: 1; transform: none; }
+}
 .slide-shade {
   position: absolute; inset: 0;
   background:
@@ -298,8 +324,18 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   .hero-slider { height: 100vh; height: 100svh; min-height: 30rem; }
   .slide-shade { background: linear-gradient(0deg, rgba(6,10,15,.9) 0%, rgba(6,10,15,.55) 50%, rgba(6,10,15,.25) 100%); }
   .slide--render .slide-img { object-position: 50% 30%; padding: 6rem 1.5rem 16rem; }
+  .slide--render-xl .slide-img { object-position: 50% 25%; padding: 5.5rem 1rem 17rem; }
   .slider-dot { width: 1.75rem; }
 }
+
+@media (max-width: 56rem) {
+  .app-stage { top: calc(var(--header-h) + 1.25rem); bottom: auto; left: var(--gutter); right: var(--gutter); display: block; }
+  .app-card { display: none; }
+}
+@media (max-width: 40rem) {
+  .app-frame img { max-height: calc(100svh - 33rem); object-fit: cover; object-position: left top; }
+}
+@media (max-width: 40rem) and (max-height: 40rem) { .app-stage { display: none; } }
 
 /* ---------- Services (home) ---------- */
 .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 1rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 3rem); }
