@@ -44,7 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src', 'pages')
 PARTIALS = os.path.join(ROOT, 'src', 'partials')
 SITE_URL = 'https://metalistexpert.com'
-NAV_KEYS = ['services', 'ai', 'projects', 'products', 'team', 'blog']
+NAV_KEYS = ['home', 'services', 'projects', 'products', 'team', 'blog']
 
 
 # ---------------------------------------------------------------- images
