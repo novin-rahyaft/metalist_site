@@ -438,7 +438,7 @@
   /* ------------------------------------------------------------------ 4. Reveal + count */
   function setupReveal() {
     if (reduceMotion || !('IntersectionObserver' in window)) return;
-    var selectors = '.section-head, .pillars li, .tiles li, .stat-row li, .project-intro > *, details.more, .filters, .noise-demo > *, .process li, .service, .ai-intro > *, .ai-project, .ai-closing > *, .work-item, .product, .person, .related li, .gallery li, .facts, .prose > h2, .label-list li, .objective, .expertise-inner, .contact-card, .contact-form, .sim, .foam-explorer, .table-wrap, .cta-band .wrap > *';
+    var selectors = '.section-head, .pillars li, .tiles li, .stat-row li, .project-intro > *, details.more, .filters, .noise-demo > *, .process li, .service, .ai-intro > *, .ai-project, .ai-closing > *, .work-item, .product, .person, .related li, .gallery li, .facts, .prose > h2, .label-list li, .objective, .materials-inner, .contact-card, .contact-form, .sim, .foam-explorer, .table-wrap, .cta-band .wrap > *';
     var els = Array.prototype.slice.call(document.querySelectorAll(selectors));
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -570,48 +570,51 @@
     });
   }
 
-  /* ------------------------------------------------------------------ 8. Team marquee */
-  function Marquee(box) {
-    var list = box.querySelector('.marquee-list');
-    var note = box.parentElement.querySelector('[data-marquee-note]');
-    if (note && window.matchMedia('(hover: none)').matches) note.textContent = 'Tap a name to see which team member';
-    var hint = note ? note.textContent : '';
-    function show(btn) {
-      if (!note) return;
-      box.querySelectorAll('button.is-active').forEach(function (b) { b.classList.remove('is-active'); });
-      if (btn) { btn.classList.add('is-active'); note.textContent = btn.textContent + ' — ' + btn.getAttribute('data-note'); note.classList.add('is-on'); }
-      else { note.textContent = hint; note.classList.remove('is-on'); }
+  /* ------------------------------------------------------------------ 8. Materials explorer */
+  function Materials(strip) {
+    var tabs = Array.prototype.slice.call(strip.querySelectorAll('.mat-tile'));
+    var CYCLE = 5000, idx = 0, timer = 0, visible = false, held = false;
+    strip.style.setProperty('--mat-ms', CYCLE + 'ms');
+    function select(n, focus) {
+      idx = (n + tabs.length) % tabs.length;
+      tabs.forEach(function (t, i) {
+        var on = i === idx;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panel.hidden = !on;
+        if (on) {
+          panel.classList.remove('is-entering'); void panel.offsetWidth; panel.classList.add('is-entering');
+          // restart the progress bar
+          var bar = t.querySelector('.mat-bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+        }
+      });
+      if (focus) tabs[idx].focus();
     }
-    box.addEventListener('mouseover', function (e) { var b = e.target.closest('button[data-note]'); if (b) show(b); });
-    box.addEventListener('focusin', function (e) { var b = e.target.closest('button[data-note]'); if (b) show(b); });
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-note]');
-      if (!b) return;
-      show(b);
-      box.classList.add('is-paused');   // tap on a phone: hold still so the name can be read
+    function schedule() {
+      clearTimeout(timer);
+      var cycling = visible && !held && !reduceMotion;
+      strip.classList.toggle('is-cycling', cycling);
+      if (cycling) timer = setTimeout(function () { select(idx + 1); schedule(); }, CYCLE);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); held = true; schedule(); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(idx + 1, true); held = true; schedule(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(idx - 1, true); held = true; schedule(); }
+      });
     });
-    box.addEventListener('mouseleave', function () { show(null); box.classList.remove('is-paused'); });
-    if (reduceMotion) return;
-    // duplicate the list so the strip loops without a gap
-    var track = document.createElement('div');
-    track.className = 'marquee-track';
-    list.parentNode.insertBefore(track, list);
-    track.appendChild(list);
-    var copy = list.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    copy.querySelectorAll('button').forEach(function (b) { b.tabIndex = -1; });
-    track.appendChild(copy);
-    box.classList.add('is-ready');
-    var setSpeed = function () { box.style.setProperty('--marquee-s', Math.max(30, list.scrollWidth / 42) + 's'); };
-    setSpeed();
-    window.addEventListener('resize', setSpeed);
+    // pause while the pointer is over the strip, resume when it leaves
+    strip.addEventListener('mouseenter', function () { held = true; schedule(); });
+    strip.addEventListener('mouseleave', function () { held = false; schedule(); });
+    onVisible(strip, function (v) { visible = v; schedule(); });
   }
 
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
   document.querySelectorAll('.noise-canvas').forEach(function (c) { NoiseDemo(c); });
-  document.querySelectorAll('[data-marquee]').forEach(function (m) { Marquee(m); });
+  document.querySelectorAll('[data-materials]').forEach(function (m) { Materials(m); });
   setupProcess();
   setupFilters();
   setupCounters();

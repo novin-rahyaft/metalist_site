@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/montserrat-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=dd64e542fe">
+<link rel="stylesheet" href="assets/css/site.css?v=c3d765f5f7">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Metalist Expert Ltd","alternateName":"Metalist","url":"https://metalistexpert.com/","logo":"https://metalistexpert.com/images/brand/metalist-logo.png","email":"info@metalistexpert.com","telephone":"+44 7474 546952","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"},"identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"16499644"},"sameAs":["https://www.linkedin.com/company/108234867/"],"knowsAbout":["Materials engineering","Metallurgy","Failure analysis","Remaining life assessment","Casting simulation","Open-cell metal foams","Artificial intelligence in engineering"]}</script>
 </head>
 <body class="has-hero">
@@ -137,30 +137,70 @@
   </div>
 </section>
 
-<section class="expertise-strip" aria-labelledby="expertise-title">
-  <div class="wrap expertise-inner">
-    <p id="expertise-title" class="expertise-label">Our team has studied, taught and researched at</p>
-    <div class="marquee" data-marquee>
-      <ul class="marquee-list">
-        <li><button type="button" data-note="Prof. Parviz Davami: PhD (1973)">University of Leeds</button></li>
-        <li><button type="button" data-note="Prof. Parviz Davami: Visiting Professor (1980)">Massachusetts Institute of Technology</button></li>
-        <li><button type="button" data-note="Prof. M. H. Mirbagheri: sabbatical (2000)">Imperial College London</button></li>
-        <li><button type="button" data-note="Prof. Ahmad Saatchi: PhD in Metallurgical Engineering (1980)">The Ohio State University</button></li>
-        <li><button type="button" data-note="Prof. Ahmad Saatchi: Senior Research Fellow (1998–1999)">University of Nottingham</button></li>
-        <li><button type="button" data-note="Prof. Ahmad Saatchi: Faculty Associate (2014–2022)">University of Wisconsin–Madison</button></li>
-        <li><button type="button" data-note="Dr Sadegh Firoozi: PhD (2006)">McGill University</button></li>
-        <li><button type="button" data-note="Dr Cyrus Zamani: PhD and Visiting Researcher">Kyushu University</button></li>
-        <li><button type="button" data-note="Dr Cyrus Zamani: Juan de la Cierva Researcher">University of Barcelona</button></li>
-        <li><button type="button" data-note="Dr Cyrus Zamani: Visiting Professor">University of Trento</button></li>
-        <li><button type="button" data-note="Dr Cyrus Zamani: Researcher">IMDEA Nanociencia</button></li>
-        <li><button type="button" data-note="Prof. Ahmad Saatchi: Research Fellow (1989–1990)">Curtin University</button></li>
-        <li><button type="button" data-note="Prof. Parviz Davami: Distinguished Professor for around 30 years">Sharif University of Technology</button></li>
-        <li><button type="button" data-note="Prof. M. H. Mirbagheri and Dr Sadegh Firoozi: faculty members; Dr Davoud Haghshenas: PhD (2009)">Amirkabir University of Technology</button></li>
-        <li><button type="button" data-note="Dr Cyrus Zamani: Associate Professor">University of Tehran</button></li>
-        <li><button type="button" data-note="Prof. Ahmad Saatchi: Full Professor (1981–2012)">Isfahan University of Technology</button></li>
-      </ul>
+<section class="materials-strip" aria-labelledby="materials-title" data-materials>
+  <div class="wrap materials-inner">
+    <div class="materials-side">
+      <h2 id="materials-title">Materials we work with</h2>
+      <div class="mat-tiles" role="tablist" aria-label="Materials">
+        <button class="mat-tile" type="button" role="tab" id="mat-tab-steel" aria-selected="true" aria-controls="mat-panel-steel">
+          <span class="mat-num">26</span><span class="mat-sym">Fe</span><span class="mat-name">Steels</span><span class="mat-bar" aria-hidden="true"></span>
+        </button>
+        <button class="mat-tile" type="button" role="tab" id="mat-tab-castiron" aria-selected="false" aria-controls="mat-panel-castiron" tabindex="-1">
+          <span class="mat-num">26</span><span class="mat-sym">Fe‑C</span><span class="mat-name">Cast irons</span><span class="mat-bar" aria-hidden="true"></span>
+        </button>
+        <button class="mat-tile" type="button" role="tab" id="mat-tab-aluminium" aria-selected="false" aria-controls="mat-panel-aluminium" tabindex="-1">
+          <span class="mat-num">13</span><span class="mat-sym">Al</span><span class="mat-name">Aluminium alloys</span><span class="mat-bar" aria-hidden="true"></span>
+        </button>
+        <button class="mat-tile" type="button" role="tab" id="mat-tab-nickel" aria-selected="false" aria-controls="mat-panel-nickel" tabindex="-1">
+          <span class="mat-num">28</span><span class="mat-sym">Ni</span><span class="mat-name">Nickel foams</span><span class="mat-bar" aria-hidden="true"></span>
+        </button>
+        <button class="mat-tile" type="button" role="tab" id="mat-tab-copper" aria-selected="false" aria-controls="mat-panel-copper" tabindex="-1">
+          <span class="mat-num">29</span><span class="mat-sym">Cu</span><span class="mat-name">Copper &amp; copper alloys</span><span class="mat-bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-    <p class="expertise-note" data-marquee-note aria-live="polite">Point to a name to see which team member</p>
+    <div class="mat-panels">
+      <div class="mat-panel" role="tabpanel" id="mat-panel-steel" aria-labelledby="mat-tab-steel">
+        <img class="mat-img" src="images/projects/casting/guillotine-valve-1.webp" alt="Feeders on a guillotine steel valve casting" width="1018" height="918" loading="lazy" decoding="async">
+        <div class="mat-text">
+          <h3>Steels</h3>
+          <ul><li>Casting design and simulation for steel valves, yokes and crankshafts</li><li>Failure analysis of gas pipelines, lifting hooks, bearings and drilling hammers</li></ul>
+          <a class="text-link" href="projects/Casting_Design_and_Simulation.html">Steel casting projects</a>
+        </div>
+      </div>
+      <div class="mat-panel" role="tabpanel" id="mat-panel-castiron" aria-labelledby="mat-tab-castiron" hidden>
+        <img class="mat-img" src="images/projects/casting/wheel-hub-1.webp" alt="Temperature distribution in four cast iron wheel hubs" width="1274" height="672" loading="lazy" decoding="async">
+        <div class="mat-text">
+          <h3>Cast irons</h3>
+          <ul><li>Wheel hubs with magnesium treatment in the gating system, and cast iron manifolds</li><li>Failure analysis of 50-tonne ladles and cast iron resistors</li></ul>
+          <a class="text-link" href="projects/Failure_Analysis.html">Failure analysis case studies</a>
+        </div>
+      </div>
+      <div class="mat-panel" role="tabpanel" id="mat-panel-aluminium" aria-labelledby="mat-tab-aluminium" hidden>
+        <img class="mat-img" src="images/projects/casting/aluminium-wheel-2.webp" alt="Aluminium wheel solidifying in its mould" width="700" height="639" loading="lazy" decoding="async">
+        <div class="mat-text">
+          <h3>Aluminium alloys</h3>
+          <ul><li>Casting simulation for aluminium car wheels and bushings</li><li>Mould filling, shrinkage and defect prediction before production</li></ul>
+          <a class="text-link" href="services/design-simulation.html">Casting design &amp; simulation</a>
+        </div>
+      </div>
+      <div class="mat-panel" role="tabpanel" id="mat-panel-nickel" aria-labelledby="mat-tab-nickel" hidden>
+        <img class="mat-img" src="images/products/ni-silencer.webp" alt="Nickel foam silencer elements beside a valve part" width="1144" height="853" loading="lazy" decoding="async">
+        <div class="mat-text">
+          <h3>Nickel foams</h3>
+          <ul><li>Open-cell nickel foams with controlled porosity, made with our patented process</li><li>Silencers for gas axial flow valves, rings, cones and custom parts</li></ul>
+          <a class="text-link" href="products/Silencer.html">Nickel foam silencers</a>
+        </div>
+      </div>
+      <div class="mat-panel" role="tabpanel" id="mat-panel-copper" aria-labelledby="mat-tab-copper" hidden>
+        <img class="mat-img" src="images/projects/consultancy/copper-pouring.webp" alt="Molten copper being poured into a metal mould" width="1398" height="992" loading="lazy" decoding="async">
+        <div class="mat-text">
+          <h3>Copper &amp; copper alloys</h3>
+          <ul><li>Open-cell copper foams for heat exchange</li><li>Casting more than 5 tonnes of pure copper with a degassing process</li><li>Failure analysis of a brass radiator and a copper furnace burner</li></ul>
+          <a class="text-link" href="projects/metal_foam.html">Metal foam components</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -654,6 +694,6 @@
   </div>
 </footer>
 <script src="assets/js/site.js?v=08f773ddb4" defer></script>
-<script src="assets/js/engineering.js?v=f46d4a40cc" defer></script>
+<script src="assets/js/engineering.js?v=665d19d2e9" defer></script>
 </body>
 </html>
