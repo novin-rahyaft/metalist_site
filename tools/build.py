@@ -176,7 +176,26 @@ def asset_versions():
 def add_versions(page, root, versions):
     for rel, v in versions.items():
         page = page.replace('"%s%s"' % (root, rel), '"%s%s?v=%s"' % (root, rel, v))
-    return page
+    return version_media(page, root)
+
+
+_media_hashes = {}
+
+
+def version_media(page, root):
+    """Add ?v=<content hash> to local images and PDFs, so a replaced file is never served from an old cache."""
+    pattern = re.compile(r'(?<=["\s,])(%s((?:images|PDF)/[^"\s,?#]+\.(?:webp|png|jpe?g|gif|svg|ico|pdf)))(?=[\s",])' % re.escape(root))
+
+    def fix(m):
+        rel = m.group(2)
+        if rel not in _media_hashes:
+            path = os.path.join(ROOT, rel)
+            if not os.path.exists(path):
+                return m.group(1)
+            with open(path, 'rb') as f:
+                _media_hashes[rel] = hashlib.sha1(f.read()).hexdigest()[:8]
+        return '%s?v=%s' % (m.group(1), _media_hashes[rel])
+    return pattern.sub(fix, page)
 
 
 REDIRECT_PAGE = '''<!DOCTYPE html>
