@@ -71,14 +71,30 @@ head: <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async 
   </div>
 </section>
 
-<section class="credentials" aria-label="Track record">
-  <div class="wrap">
-    <ul class="credentials-list">
-      <li><span class="count" data-count="100" data-suffix="+">100+</span><span class="cred-label">Failure investigations completed</span></li>
-      <li><span class="count" data-count="500" data-suffix="+">500+</span><span class="cred-label">Papers published by our team</span></li>
-      <li><span class="count" data-count="50" data-suffix="+">50+</span><span class="cred-label">Years of research and industrial projects</span></li>
-      <li><span class="count">WIPO</span><span class="cred-label">Gold medal for simulation software developed by our team</span></li>
-    </ul>
+<section class="expertise-strip" aria-labelledby="expertise-title">
+  <div class="wrap expertise-inner">
+    <p id="expertise-title" class="expertise-label">Our team has studied, taught and researched at</p>
+    <div class="marquee" data-marquee>
+      <ul class="marquee-list">
+        <li><button type="button" data-note="Prof. Parviz Davami: PhD (1973)">University of Leeds</button></li>
+        <li><button type="button" data-note="Prof. Parviz Davami: Visiting Professor (1980)">Massachusetts Institute of Technology</button></li>
+        <li><button type="button" data-note="Prof. M. H. Mirbagheri: sabbatical (2000)">Imperial College London</button></li>
+        <li><button type="button" data-note="Prof. Ahmad Saatchi: PhD in Metallurgical Engineering (1980)">The Ohio State University</button></li>
+        <li><button type="button" data-note="Prof. Ahmad Saatchi: Senior Research Fellow (1998–1999)">University of Nottingham</button></li>
+        <li><button type="button" data-note="Prof. Ahmad Saatchi: Faculty Associate (2014–2022)">University of Wisconsin–Madison</button></li>
+        <li><button type="button" data-note="Dr Sadegh Firoozi: PhD (2006)">McGill University</button></li>
+        <li><button type="button" data-note="Dr Cyrus Zamani: PhD and Visiting Researcher">Kyushu University</button></li>
+        <li><button type="button" data-note="Dr Cyrus Zamani: Juan de la Cierva Researcher">University of Barcelona</button></li>
+        <li><button type="button" data-note="Dr Cyrus Zamani: Visiting Professor">University of Trento</button></li>
+        <li><button type="button" data-note="Dr Cyrus Zamani: Researcher">IMDEA Nanociencia</button></li>
+        <li><button type="button" data-note="Prof. Ahmad Saatchi: Research Fellow (1989–1990)">Curtin University</button></li>
+        <li><button type="button" data-note="Prof. Parviz Davami: Distinguished Professor for around 30 years">Sharif University of Technology</button></li>
+        <li><button type="button" data-note="Prof. M. H. Mirbagheri and Dr Sadegh Firoozi: faculty members; Dr Davoud Haghshenas: PhD (2009)">Amirkabir University of Technology</button></li>
+        <li><button type="button" data-note="Dr Cyrus Zamani: Associate Professor">University of Tehran</button></li>
+        <li><button type="button" data-note="Prof. Ahmad Saatchi: Full Professor (1981–2012)">Isfahan University of Technology</button></li>
+      </ul>
+    </div>
+    <p class="expertise-note" data-marquee-note aria-live="polite">Point to a name to see which team member</p>
   </div>
 </section>
 
@@ -98,7 +114,7 @@ head: <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async 
       <article class="service">
         <div class="service-media service-media--contain"><img src="{{root}}images/services/subframe-filling-simulation.webp" alt="Simulation of molten metal filling the mould of a cast subframe"></div>
         <h3>Casting design &amp; simulation</h3>
-        <p>We design and optimise casting processes by simulating mould filling, solidification and thermal stress, so defects are found and fixed before the first pour. Our engineers draw on hundreds of industrial projects.</p>
+        <p>We design and optimise casting processes by simulating mould filling, solidification and thermal stress, so defects are found and fixed before the first pour.</p>
         <a class="text-link" href="{{root}}services/design-simulation.html">Casting design and simulation services</a>
       </article>
       <article class="service">
