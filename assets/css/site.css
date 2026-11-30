@@ -301,16 +301,36 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   .slider-dot { width: 1.75rem; }
 }
 
-/* ---------- Home: credentials strip ---------- */
-.credentials { background: var(--ink); color: #fff; border-top: 1px solid #2a394b; }
-.credentials-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-.credentials-list li { margin: 0; padding: 1.75rem 1.5rem 1.9rem; border-left: 1px solid #2a394b; }
-.credentials-list li:first-child { border-left: 0; padding-left: 0; }
-.cred-label { display: block; color: #dfe5ec; font-size: var(--step--1); line-height: 1.45; max-width: 16rem; }
-@media (max-width: 56rem) {
-  .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .credentials-list li:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .credentials-list li:nth-child(n+3) { border-top: 1px solid #2a394b; }
+/* ---------- Home: where the team studied and worked ---------- */
+.expertise-strip { background: var(--ink); color: #fff; border-top: 1px solid #2a394b; }
+.expertise-inner { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 2.5rem; align-items: center; padding-block: 1.6rem 1.1rem; }
+.expertise-label { margin: 0; font: 600 1rem/1.4 var(--font-display); color: #fff; grid-row: span 2; }
+.marquee { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 0; }
+.marquee-list li { margin: 0; display: flex; align-items: center; flex: none; }
+.marquee-list li::after { content: ""; width: 6px; height: 6px; margin: 0 1.1rem; transform: rotate(45deg); background: var(--heat-on-dark); opacity: .7; }
+.marquee-list button {
+  background: none; border: 0; padding: .45rem 0; cursor: pointer; white-space: nowrap;
+  font: 600 1.0625rem/1.2 var(--font-display); color: #c9d2dc;
+  background-image: linear-gradient(var(--heat-on-dark), var(--heat-on-dark)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat;
+  transition: color .2s ease, background-size .3s ease;
+}
+.marquee-list button:hover, .marquee-list button:focus-visible, .marquee-list button.is-active { color: #fff; background-size: 100% 2px; }
+.marquee-list button:focus-visible { outline-offset: 4px; }
+/* moving version, switched on by script */
+.marquee.is-ready .marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-s, 80s) linear infinite; }
+.marquee.is-ready .marquee-list { flex-wrap: nowrap; }
+.marquee.is-ready:hover .marquee-track, .marquee.is-ready:focus-within .marquee-track, .marquee.is-paused .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.expertise-note { grid-column: 2; margin: .35rem 0 0; min-height: 1.5em; font-size: .9375rem; color: var(--mist); transition: color .2s ease; }
+.expertise-note.is-on { color: var(--ember); }
+@media (max-width: 52rem) {
+  .expertise-inner { grid-template-columns: minmax(0, 1fr); row-gap: .6rem; }
+  .expertise-label { grid-row: auto; }
+  .expertise-note { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
 }
 
 /* ---------- Services (home) ---------- */
@@ -721,8 +741,6 @@ tbody th { font-weight: 600; }
 .related a { transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease; }
 .related a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(22,32,43,.08); }
 
-/* Credentials counters */
-.credentials-list .count { display: block; font: 700 clamp(2rem, 1.6rem + 1.4vw, 2.75rem)/1 var(--font-display); color: var(--heat-on-dark); letter-spacing: -.02em; margin-bottom: .35rem; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
