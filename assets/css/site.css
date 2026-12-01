@@ -571,6 +571,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .gallery figcaption { margin-top: .6rem; font-size: 1.0625rem; line-height: 1.4; }
 .gallery figcaption strong { display: block; font-family: var(--font-display); font-weight: 600; }
 .gallery figcaption span { color: var(--slate); font-size: var(--step--1); }
+.gallery--fill a.zoom { background: #000; border: 1px solid var(--line); }
+.section--ink .gallery--fill a.zoom { border-color: #33445a; }
+.gallery--fill img { aspect-ratio: 3 / 2; object-fit: cover; }
 .gallery--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
 
 .case-group + .case-group { margin-top: 3.5rem; }
