@@ -687,12 +687,32 @@
     onVisible(root, function (v) { if (v) root.classList.add('is-in'); });
   }
 
+  /* ------------------------------------------------------------------ Products
+     Two panels side by side; the one the visitor points at or selects opens wide. */
+  function Products(root) {
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.prod-panel'));
+    function open(i) {
+      panels.forEach(function (p, k) {
+        p.classList.toggle('is-active', k === i);
+        var tab = p.querySelector('.prod-tab');
+        if (tab) tab.setAttribute('aria-expanded', k === i ? 'true' : 'false');
+      });
+    }
+    panels.forEach(function (p, i) {
+      p.addEventListener('mouseenter', function () { open(i); });
+      p.addEventListener('click', function () { if (!p.classList.contains('is-active')) open(i); });
+      var tab = p.querySelector('.prod-tab');
+      if (tab) tab.addEventListener('focus', function () { open(i); });
+    });
+  }
+
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
   document.querySelectorAll('.noise-canvas').forEach(function (c) { NoiseDemo(c); });
   document.querySelectorAll('[data-why]').forEach(function (r) { Why(r); });
   document.querySelectorAll('[data-pa]').forEach(function (r) { Achievements(r); });
+  document.querySelectorAll('[data-prod]').forEach(function (r) { Products(r); });
   setupProcess();
   setupFilters();
   setupCounters();
