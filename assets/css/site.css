@@ -485,6 +485,41 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   .pa-stage-count { display: none; }
 }
 
+/* ---------- Team (home): short roster; full biographies are on About ---------- */
+.team-brief-grid { display: grid; grid-template-columns: minmax(16rem, 26rem) minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4.5rem); align-items: center; }
+.team-brief-intro .lead { margin-bottom: 1.5rem; }
+.team-roster { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.team-group { font: 600 .875rem/1.2 var(--font-body); color: var(--slate); margin: 0 0 1rem; }
+.team-leads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.team-leads li, .team-faces li { margin: 0; }
+.team-leads a { display: grid; gap: .2rem; text-decoration: none; color: var(--ink); border-radius: var(--radius); }
+.team-leads img { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; margin-bottom: .6rem; box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--line); transition: box-shadow .2s; }
+.tm-name { font: 700 1rem/1.3 var(--font-display); }
+.tm-role { font-size: .875rem; line-height: 1.4; color: var(--slate); }
+.team-leads a:hover .tm-name { color: var(--heat); }
+.team-leads a:hover img { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--heat); }
+.team-advisors { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.team-advisors-row { display: flex; align-items: center; gap: 1.25rem; }
+.team-faces { list-style: none; margin: 0; padding: 0 0 0 .6rem; display: flex; flex: none; }
+.team-faces li { margin-left: -.6rem; }
+.team-faces a { position: relative; display: block; border-radius: 50%; }
+.team-faces img { display: block; width: 3.25rem; height: 3.25rem; border-radius: 50%; object-fit: cover; border: 3px solid #fff; transition: transform .2s; }
+.team-faces a:hover, .team-faces a:focus-visible { z-index: 2; }
+.team-faces a:hover img, .team-faces a:focus-visible img { transform: translateY(-4px); }
+.team-faces a::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + .5rem); transform: translateX(-50%); white-space: nowrap; background: var(--ink); color: #fff; font-size: .8125rem; font-weight: 600; padding: .35rem .6rem; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.team-faces a:hover::after, .team-faces a:focus-visible::after { opacity: 1; }
+.team-advisors-row p { margin: 0; font-size: .9375rem; line-height: 1.55; color: var(--slate); }
+.person { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.person:target { outline: 2px solid var(--heat); outline-offset: .75rem; border-radius: 10px; }
+@media (max-width: 68rem) {
+  .team-brief-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 44rem) {
+  .team-leads { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+  .team-advisors-row { flex-direction: column; align-items: flex-start; gap: .9rem; }
+  .team-faces a::after { display: none; }
+}
+
 /* ---------- Products (home): two panels, the one in focus opens wide ---------- */
 .prod-split { display: flex; gap: clamp(.75rem, .5rem + .75vw, 1.25rem); height: clamp(19rem, 15rem + 7vw, 23.5rem); }
 .prod-panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 14px; background: #0b1016; cursor: pointer; transition: flex-grow .8s cubic-bezier(.3,.7,.2,1); isolation: isolate; }

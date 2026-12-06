@@ -713,6 +713,14 @@
   document.querySelectorAll('[data-why]').forEach(function (r) { Why(r); });
   document.querySelectorAll('[data-pa]').forEach(function (r) { Achievements(r); });
   document.querySelectorAll('[data-prod]').forEach(function (r) { Products(r); });
+  function openTargetPerson() {
+    var id = location.hash.slice(1), el = id && document.getElementById(id);
+    if (!el || !el.classList.contains('person')) return;
+    var d = el.querySelector('details');
+    if (d) d.open = true;
+  }
+  openTargetPerson();
+  window.addEventListener('hashchange', openTargetPerson);
   setupProcess();
   setupFilters();
   setupCounters();
