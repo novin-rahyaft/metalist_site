@@ -7,7 +7,7 @@ Static website for [metalistexpert.com](https://metalistexpert.com). Plain HTML,
 | Path | What it is |
 | --- | --- |
 | `src/pages/` | **Edit these.** The content of every page, as HTML fragments. |
-| `src/partials/` | Shared `<head>`, header (main menu) and footer used on every page. |
+| `src/partials/` | Shared `<head>`, header (main menu) and footer used on every page, plus blocks shared by several pages (such as `team.html`), inserted with `{{include:team}}`. |
 | `tools/build.py` | Turns `src/` into the finished pages. |
 | `index.html`, `services/`, `projects/`, `products/`, `blogs.html`, `privacy.html`, `404.html` | **Generated pages.** Do not edit by hand: they are overwritten by the build. |
 | `assets/css/site.css` | All styles. Colours, fonts and spacing are set as variables at the top. |

@@ -44,7 +44,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src', 'pages')
 PARTIALS = os.path.join(ROOT, 'src', 'partials')
 SITE_URL = 'https://metalistexpert.com'
-NAV_KEYS = ['home', 'services', 'projects', 'products', 'team', 'blog']
+NAV_KEYS = ['home', 'about', 'services', 'technologies', 'products', 'research', 'projects', 'team', 'blog']
 
 
 # ---------------------------------------------------------------- images
@@ -220,6 +220,8 @@ def build_page(src_path, partials, year, versions):
     rel = os.path.relpath(src_path, SRC).replace(os.sep, '/')
     depth = rel.count('/')
     meta, body = parse_page(read(src_path))
+    # {{include:name}} inserts src/partials/name.html, for blocks shared by several pages
+    body = re.sub(r'\{\{include:([\w-]+)\}\}', lambda m: read(os.path.join(PARTIALS, m.group(1) + '.html')).strip(), body)
     if meta.get('redirect'):
         target = '../' * depth + meta['redirect']
         out_path = os.path.join(ROOT, rel)
