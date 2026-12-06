@@ -23,7 +23,7 @@
 
 <link rel="preload" href="../assets/fonts/montserrat-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=25522c5524">
+<link rel="stylesheet" href="../assets/css/site.css?v=50717e8ee0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://metalistexpert.com/"}, {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://metalistexpert.com/index.html#products"}, {"@type": "ListItem", "position": 3, "name": "Custom metal foam parts", "item": "https://metalistexpert.com/products/Custom_designed_parts.html"}]}</script>
 </head>
 <body>
@@ -39,15 +39,30 @@
     <nav id="primary-nav" class="primary-nav" aria-label="Main">
       <ul>
         <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link" href="../about.html">About Us</a></li>
         <li class="has-menu">
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-services">Services <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
           <ul class="submenu" id="menu-services">
-            <li><a href="../services/smart-engineering-solutions.html">AI &amp; software</a></li>
             <li><a href="../services/design-simulation.html">Casting design &amp; simulation</a></li>
-            <li><a href="../services/metal-foams.html">Open-cell metal foams</a></li>
             <li><a href="../services/failure-analysis.html">Failure analysis</a></li>
+            <li><a href="../projects/Technical_Consultancy_files.html">Technical consultancy</a></li>
           </ul>
         </li>
+        <li class="has-menu">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-technologies">Technologies <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+          <ul class="submenu" id="menu-technologies">
+            <li><a href="../services/smart-engineering-solutions.html">AI &amp; software</a></li>
+            <li><a href="../services/metal-foams.html">Open-cell metal foams</a></li>
+          </ul>
+        </li>
+        <li class="has-menu">
+          <button class="nav-link is-current" type="button" aria-expanded="false" aria-controls="menu-products">Products <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+          <ul class="submenu" id="menu-products">
+            <li><a href="../products/Silencer.html">Nickel foam silencers</a></li>
+            <li><a href="../products/Custom_designed_parts.html" aria-current="page">Custom metal foam parts</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="../research.html">Research &amp; innovations</a></li>
         <li class="has-menu">
           <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-projects">Projects <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
           <ul class="submenu" id="menu-projects">
@@ -58,16 +73,9 @@
             <li><a href="../projects/Failure_Analysis.html">Failure analysis &amp; remaining life</a></li>
           </ul>
         </li>
-        <li class="has-menu">
-          <button class="nav-link is-current" type="button" aria-expanded="false" aria-controls="menu-products">Products <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
-          <ul class="submenu" id="menu-products">
-            <li><a href="../products/Silencer.html">Nickel foam silencers</a></li>
-            <li><a href="../products/Custom_designed_parts.html" aria-current="page">Custom metal foam parts</a></li>
-          </ul>
-        </li>
         <li><a class="nav-link" href="../index.html#team">Team</a></li>
         <li><a class="nav-link" href="../blogs.html">Blog</a></li>
-        <li class="nav-cta"><a class="btn btn--primary" href="../index.html#contact">Contact us</a></li>
+        <li class="nav-cta"><a class="btn btn--primary" href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -151,15 +159,23 @@
     </div>
 
     <div class="footer-grid">
-      <nav aria-labelledby="footer-services">
-        <h2 id="footer-services">Services</h2>
-        <ul>
-          <li><a href="../services/smart-engineering-solutions.html">AI &amp; software</a></li>
-          <li><a href="../services/design-simulation.html">Casting design &amp; simulation</a></li>
-          <li><a href="../services/metal-foams.html">Open-cell metal foams</a></li>
-          <li><a href="../services/failure-analysis.html">Failure analysis</a></li>
-        </ul>
-      </nav>
+      <div>
+        <nav aria-labelledby="footer-services">
+          <h2 id="footer-services">Services</h2>
+          <ul>
+            <li><a href="../services/design-simulation.html">Casting design &amp; simulation</a></li>
+            <li><a href="../services/failure-analysis.html">Failure analysis</a></li>
+            <li><a href="../projects/Technical_Consultancy_files.html">Technical consultancy</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-stack" aria-labelledby="footer-technologies">
+          <h2 id="footer-technologies">Technologies</h2>
+          <ul>
+            <li><a href="../services/smart-engineering-solutions.html">AI &amp; software</a></li>
+            <li><a href="../services/metal-foams.html">Open-cell metal foams</a></li>
+          </ul>
+        </nav>
+      </div>
       <nav aria-labelledby="footer-projects">
         <h2 id="footer-projects">Projects</h2>
         <ul>
@@ -175,6 +191,8 @@
         <ul>
           <li><a href="../products/Silencer.html">Nickel foam silencers</a></li>
           <li><a href="../products/Custom_designed_parts.html">Custom metal foam parts</a></li>
+          <li><a href="../about.html">About Us</a></li>
+          <li><a href="../research.html">Research &amp; innovations</a></li>
           <li><a href="../index.html#team">Team</a></li>
           <li><a href="../blogs.html">Blog</a></li>
         </ul>
