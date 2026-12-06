@@ -570,10 +570,82 @@
     });
   }
 
+  /* ------------------------------------------------------------------ Why choose us
+     Five reasons around a hub. Selecting a node shows its text; until the visitor
+     picks one, the reasons advance on their own while the section is in view. */
+  function Why(root) {
+    var section = root.closest('.why');
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.why-node'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('.why-panel'));
+    var spokes = Array.prototype.slice.call(root.querySelectorAll('.why-spoke'));
+    var bar = root.querySelector('.why-progress span');
+    var DUR = 7000, cur = 0, elapsed = 0, last = null, visible = false, hovered = false, stopped = reduceMotion, raf = 0;
+    if (!tabs.length || tabs.length !== panels.length) return;
+
+    root.querySelector('.why-nodes').setAttribute('role', 'tablist');
+    root.querySelector('.why-nodes').setAttribute('aria-label', 'Why choose Metalist Expert');
+    tabs.forEach(function (t, i) {
+      t.setAttribute('role', 'tab');
+      t.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', t.id);
+      t.addEventListener('click', function () { select(i, true); });
+      t.addEventListener('mouseenter', function () { select(i, true); });
+      t.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (e.key === 'Home') k = -i; else if (e.key === 'End') k = tabs.length - 1 - i;
+        if (k === undefined) return;
+        e.preventDefault();
+        var n = (i + k + tabs.length) % tabs.length;
+        select(n, true); tabs[n].focus();
+      });
+    });
+    section.classList.add('is-ready');
+    if (stopped) section.classList.add('is-stopped');
+
+    function select(i, byUser) {
+      cur = i; elapsed = 0;
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[k].classList.toggle('is-active', on);
+        panels[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (spokes[k]) spokes[k].classList.toggle('is-active', on);
+      });
+      if (byUser && !stopped) { stopped = true; section.classList.add('is-stopped'); }
+      if (bar) bar.style.transform = 'scaleX(0)';
+    }
+    select(0, false);
+
+    root.addEventListener('mouseenter', function () { hovered = true; });
+    root.addEventListener('mouseleave', function () { hovered = false; last = null; });
+
+    function tick(t) {
+      raf = 0;
+      if (!visible || stopped) return;
+      if (last === null) last = t;
+      var dt = t - last; last = t;
+      if (!hovered) {
+        elapsed += dt;
+        if (elapsed >= DUR) select((cur + 1) % tabs.length, false);
+        if (bar) bar.style.transform = 'scaleX(' + Math.min(elapsed / DUR, 1) + ')';
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    onVisible(section, function (v) {
+      visible = v;
+      if (v) section.classList.add('is-in');
+      if (v && !stopped && !raf) { last = null; raf = requestAnimationFrame(tick); }
+    });
+  }
+
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
   document.querySelectorAll('.noise-canvas').forEach(function (c) { NoiseDemo(c); });
+  document.querySelectorAll('[data-why]').forEach(function (r) { Why(r); });
   setupProcess();
   setupFilters();
   setupCounters();
