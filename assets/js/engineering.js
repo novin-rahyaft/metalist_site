@@ -746,6 +746,61 @@
     });
   }
 
+  /* ------------------------------------------------------------------ Contact
+     Detail prompts for the message, copy buttons, and whether the UK office is open now. */
+  function Contact(root) {
+    var msg = root.querySelector('#message');
+    root.querySelectorAll('[data-add]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!msg) return;
+        var v = msg.value, add = b.getAttribute('data-add');
+        if (v && !/\n$/.test(v)) v += '\n';
+        msg.value = v + add;
+        b.classList.add('is-used');
+        msg.focus();
+        msg.setSelectionRange(msg.value.length, msg.value.length);
+      });
+    });
+    if (navigator.clipboard && window.isSecureContext) {
+      root.querySelectorAll('[data-copy]').forEach(function (b) {
+        b.hidden = false;
+        b.addEventListener('click', function () {
+          navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+            b.textContent = 'Copied';
+            b.classList.add('is-done');
+            setTimeout(function () { b.textContent = 'Copy'; b.classList.remove('is-done'); }, 1800);
+          });
+        });
+      });
+    }
+    var office = root.querySelector('[data-office]');
+    if (!office || !window.Intl) return;
+    var text = office.querySelector('[data-office-text]');
+    var fmt;
+    try { fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+    catch (e) { return; }
+    var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    function update() {
+      var parts = fmt.formatToParts(new Date()), p = {};
+      parts.forEach(function (x) { p[x.type] = x.value; });
+      var day = DAYS.indexOf(p.weekday), h = parseInt(p.hour, 10) % 24, mins = h * 60 + parseInt(p.minute, 10);
+      var weekday = day >= 1 && day <= 5, open = weekday && mins >= 540 && mins < 1080;
+      var when;
+      if (open) {
+        text.textContent = 'Open now \u00b7 ' + p.hour + ':' + p.minute + ' in London';
+      } else {
+        if (weekday && mins < 540) when = 'today';
+        else if (day >= 1 && day <= 4) when = 'tomorrow';
+        else if (day === 0) when = 'tomorrow';
+        else when = 'on Monday';
+        text.textContent = 'Closed now \u00b7 opens ' + when + ' at 9:00 UK time';
+      }
+      office.classList.toggle('is-open', open);
+    }
+    update();
+    setInterval(update, 30000);
+  }
+
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
@@ -754,6 +809,7 @@
   document.querySelectorAll('[data-pa]').forEach(function (r) { Achievements(r); });
   document.querySelectorAll('[data-prod]').forEach(function (r) { Products(r); });
   document.querySelectorAll('[data-wt]').forEach(function (r) { WorkTogether(r); });
+  document.querySelectorAll('[data-contact]').forEach(function (r) { Contact(r); });
   function openTargetPerson() {
     var id = location.hash.slice(1), el = id && document.getElementById(id);
     if (!el || !el.classList.contains('person')) return;
