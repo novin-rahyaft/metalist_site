@@ -641,11 +641,48 @@
     });
   }
 
+  /* ------------------------------------------------------------------ Projects & achievements
+     A development-stage track above the projects. Pointing at a project moves the
+     marker to its stage; selecting a stage highlights the projects at that stage. */
+  function Achievements(root) {
+    var stages = Array.prototype.slice.call(root.querySelectorAll('.pa-stage'));
+    var items = Array.prototype.slice.call(root.querySelectorAll('.pa-item'));
+    if (!stages.length) return;
+    var picked = -1;
+    root.classList.add('is-ready');
+    function point(s) {
+      if (s < 0) root.classList.remove('is-pointing');
+      else { root.style.setProperty('--pos', s); root.classList.add('is-pointing'); }
+      stages.forEach(function (b) { b.classList.toggle('is-hot', +b.dataset.stage === s); });
+    }
+    function pick(s) {
+      picked = picked === s ? -1 : s;
+      stages.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.stage === picked ? 'true' : 'false'); });
+      root.classList.toggle('is-filtered', picked >= 0);
+      items.forEach(function (it) { it.classList.toggle('is-match', +it.dataset.stage === picked); });
+      point(picked);
+    }
+    stages.forEach(function (b) {
+      b.addEventListener('click', function () { pick(+b.dataset.stage); });
+      b.addEventListener('mouseenter', function () { point(+b.dataset.stage); });
+      b.addEventListener('mouseleave', function () { point(picked); });
+    });
+    items.forEach(function (it) {
+      var s = +it.dataset.stage;
+      it.addEventListener('mouseenter', function () { point(s); });
+      it.addEventListener('focusin', function () { point(s); });
+      it.addEventListener('mouseleave', function () { point(picked); });
+      it.addEventListener('focusout', function () { point(picked); });
+    });
+    onVisible(root, function (v) { if (v) root.classList.add('is-in'); });
+  }
+
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
   document.querySelectorAll('.noise-canvas').forEach(function (c) { NoiseDemo(c); });
   document.querySelectorAll('[data-why]').forEach(function (r) { Why(r); });
+  document.querySelectorAll('[data-pa]').forEach(function (r) { Achievements(r); });
   setupProcess();
   setupFilters();
   setupCounters();
