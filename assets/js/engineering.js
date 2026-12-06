@@ -571,15 +571,18 @@
   }
 
   /* ------------------------------------------------------------------ Why choose us
-     Five reasons around a hub. Selecting a node shows its text; until the visitor
-     picks one, the reasons advance on their own while the section is in view. */
+     Five reasons around a hub. Every 5 seconds the next reason is selected and the
+     dial around the hub turns to point at it. Pointing at the diagram pauses the
+     rotation; it carries on from the chosen reason once the pointer leaves. */
   function Why(root) {
     var section = root.closest('.why');
     var tabs = Array.prototype.slice.call(root.querySelectorAll('.why-node'));
     var panels = Array.prototype.slice.call(root.querySelectorAll('.why-panel'));
     var spokes = Array.prototype.slice.call(root.querySelectorAll('.why-spoke'));
+    var lines = root.querySelector('.why-lines');
     var bar = root.querySelector('.why-progress span');
-    var DUR = 7000, cur = 0, elapsed = 0, last = null, visible = false, hovered = false, stopped = reduceMotion, raf = 0;
+    var wide = window.matchMedia('(min-width: 56.0625rem)');
+    var DUR = 5000, cur = 0, dial = 0, elapsed = 0, last = null, visible = false, hovered = false, raf = 0;
     if (!tabs.length || tabs.length !== panels.length) return;
 
     root.querySelector('.why-nodes').setAttribute('role', 'tablist');
@@ -589,21 +592,26 @@
       t.setAttribute('aria-controls', panels[i].id);
       panels[i].setAttribute('role', 'tabpanel');
       panels[i].setAttribute('aria-labelledby', t.id);
-      t.addEventListener('click', function () { select(i, true); });
-      t.addEventListener('mouseenter', function () { select(i, true); });
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('mouseenter', function () { select(i); });
+      t.addEventListener('focus', function () { hovered = true; select(i); });
+      t.addEventListener('blur', function () { hovered = false; last = null; });
       t.addEventListener('keydown', function (e) {
         var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
         if (e.key === 'Home') k = -i; else if (e.key === 'End') k = tabs.length - 1 - i;
         if (k === undefined) return;
         e.preventDefault();
         var n = (i + k + tabs.length) % tabs.length;
-        select(n, true); tabs[n].focus();
+        tabs[n].focus();
       });
     });
     section.classList.add('is-ready');
-    if (stopped) section.classList.add('is-stopped');
 
-    function select(i, byUser) {
+    function select(i) {
+      var n = tabs.length, step = ((i - cur) % n + n) % n;
+      if (step > n / 2) step -= n;           // turn the short way round
+      dial += step * (360 / n);
+      if (lines) lines.style.setProperty('--dial', dial + 'deg');
       cur = i; elapsed = 0;
       tabs.forEach(function (t, k) {
         var on = k === i;
@@ -611,34 +619,36 @@
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         panels[k].classList.toggle('is-active', on);
-        panels[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (wide.matches) panels[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+        else panels[k].removeAttribute('aria-hidden');
         if (spokes[k]) spokes[k].classList.toggle('is-active', on);
       });
-      if (byUser && !stopped) { stopped = true; section.classList.add('is-stopped'); }
       if (bar) bar.style.transform = 'scaleX(0)';
     }
-    select(0, false);
+    select(0);
 
     root.addEventListener('mouseenter', function () { hovered = true; });
-    root.addEventListener('mouseleave', function () { hovered = false; last = null; });
+    root.addEventListener('mouseleave', function () { hovered = false; last = null; elapsed = 0; });
 
     function tick(t) {
       raf = 0;
-      if (!visible || stopped) return;
+      if (!visible || !wide.matches) return;
       if (last === null) last = t;
-      var dt = t - last; last = t;
+      var dt = Math.min(t - last, 100); last = t;
       if (!hovered) {
         elapsed += dt;
-        if (elapsed >= DUR) select((cur + 1) % tabs.length, false);
+        if (elapsed >= DUR) select((cur + 1) % tabs.length);
         if (bar) bar.style.transform = 'scaleX(' + Math.min(elapsed / DUR, 1) + ')';
       }
       raf = requestAnimationFrame(tick);
     }
+    function start() { if (visible && wide.matches && !raf) { last = null; raf = requestAnimationFrame(tick); } }
     onVisible(section, function (v) {
       visible = v;
       if (v) section.classList.add('is-in');
-      if (v && !stopped && !raf) { last = null; raf = requestAnimationFrame(tick); }
+      start();
     });
+    if (wide.addEventListener) wide.addEventListener('change', function () { select(cur); start(); });
   }
 
   /* ------------------------------------------------------------------ Projects & achievements
