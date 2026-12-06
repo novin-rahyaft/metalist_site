@@ -510,6 +510,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .ai-intro .subtitle { font: 600 1.125rem/1.4 var(--font-display); color: var(--ember); margin: 0; }
 .ai-intro p { color: #dfe5ec; }
 .ai-intro p:last-child { margin-bottom: 0; }
+.ai-intro--light .subtitle { color: var(--heat); }
+.ai-intro--light p { color: var(--slate); font-size: 1.0625rem; line-height: 1.65; }
 .ai-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
 .ai-project {
   display: flex; flex-direction: column;
