@@ -801,6 +801,43 @@
     setInterval(update, 30000);
   }
 
+  /* ------------------------------------------------------------------ Services
+     The service sheets stick and pile up as the page scrolls; the index beside
+     them marks the sheet in front, and sheets underneath sink back slightly. */
+  function ServiceStack(root) {
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.svc-card'));
+    var section = root.closest('section');
+    var links = section ? Array.prototype.slice.call(section.querySelectorAll('.svc-index a')) : [];
+    var wide = window.matchMedia('(min-width: 62.0625rem)');
+    var ticking = false, current = -1;
+    function stickyTop(card) { return parseFloat(getComputedStyle(card).top) || 0; }
+    function update() {
+      ticking = false;
+      var front = 0;
+      if (wide.matches) {
+        cards.forEach(function (card, i) {
+          if (card.getBoundingClientRect().top <= stickyTop(card) + 1) front = i;
+        });
+      } else {
+        var mid = window.innerHeight * 0.4;
+        cards.forEach(function (card, i) { if (card.getBoundingClientRect().top <= mid) front = i; });
+      }
+      cards.forEach(function (card, i) {
+        var depth = wide.matches ? front - i : 0;
+        card.classList.toggle('is-behind', depth > 0);
+        card.style.setProperty('--depth', depth > 0 ? Math.min(depth, 4) : 0);
+      });
+      if (front !== current) {
+        current = front;
+        links.forEach(function (a, i) { a.classList.toggle('is-active', i === front); });
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
   document.querySelectorAll('[data-sim="casting"]').forEach(function (f) { CastingSim(f); });
   document.querySelectorAll('[data-steel-demo]').forEach(function (b) { SteelDemo(b); });
   document.querySelectorAll('.foam-explorer').forEach(function (b) { FoamExplorer(b); });
@@ -810,6 +847,7 @@
   document.querySelectorAll('[data-prod]').forEach(function (r) { Products(r); });
   document.querySelectorAll('[data-wt]').forEach(function (r) { WorkTogether(r); });
   document.querySelectorAll('[data-contact]').forEach(function (r) { Contact(r); });
+  document.querySelectorAll('[data-svc]').forEach(function (r) { ServiceStack(r); });
   function openTargetPerson() {
     var id = location.hash.slice(1), el = id && document.getElementById(id);
     if (!el || !el.classList.contains('person')) return;

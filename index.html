@@ -23,7 +23,7 @@
 
 <link rel="preload" href="assets/fonts/montserrat-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=61906b1d90">
+<link rel="stylesheet" href="assets/css/site.css?v=041a89b8b8">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Metalist Expert Ltd","alternateName":"Metalist","url":"https://metalistexpert.com/","logo":"https://metalistexpert.com/images/brand/metalist-logo.png","email":"info@metalistexpert.com","telephone":"+44 7474 546952","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"},"identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"16499644"},"sameAs":["https://www.linkedin.com/company/108234867/"],"knowsAbout":["Materials engineering","Metallurgy","Failure analysis","Remaining life assessment","Casting simulation","Open-cell metal foams","Artificial intelligence in engineering"]}</script>
 </head>
 <body class="has-hero">
@@ -146,49 +146,69 @@
   </div>
 </section>
 
-<section class="section section--steel" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="section-head">
+<section class="section section--steel services-x" id="services" aria-labelledby="services-title">
+  <div class="wrap svc-layout">
+    <div class="svc-side">
       <h2 id="services-title">Services</h2>
+      <p class="svc-lead">Five areas of expertise, from materials and casting to AI software and computing infrastructure.</p>
+      <nav aria-label="Services on this page">
+        <ul class="svc-index">
+          <li><a href="#svc-materials" class="is-active">Materials engineering &amp; consultancy</a></li>
+          <li><a href="#svc-casting">Casting simulation</a></li>
+          <li><a href="#svc-software">AI &amp; software</a></li>
+          <li><a href="#svc-computing">Decentralised computing</a></li>
+          <li><a href="#svc-foams">Metal foams</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="service-grid">
-      <article class="service">
-        <div class="service-media"><img src="images/services/failure-analysis-crack.webp?v=5576222e" alt="Crack running across the corroded surface of a failed steel component" width="1280" height="960" loading="lazy" decoding="async"></div>
-        <div class="service-body">
+    <div class="svc-stack" data-svc>
+      <span class="svc-anchor" id="svc-materials" style="--i:0"></span>
+      <article class="svc-card" style="--i:0">
+        <div class="svc-media"><img src="images/services/failure-analysis-crack.webp?v=5576222e" alt="Crack running across the corroded surface of a failed steel component" width="1280" height="960" loading="lazy" decoding="async"></div>
+        <div class="svc-body">
           <h3>Materials Engineering &amp; Technical Consultancy</h3>
           <p>Failure analysis and remaining-life assessment of damaged components, material selection and practical metallurgical advice for production and process improvement.</p>
+          <ul class="svc-tags"><li>Failure analysis</li><li>Remaining-life assessment</li><li>Material selection</li><li>Metallurgical advice</li></ul>
           <a class="text-link" href="services/failure-analysis.html">Materials engineering services</a>
         </div>
       </article>
-      <article class="service">
-        <div class="service-media service-media--dark"><img src="images/thumbs/guillotine-valve-2.webp?v=5be9ca06" alt="Temperature simulation of a steel valve casting with its risers" width="666" height="444" loading="lazy" decoding="async"></div>
-        <div class="service-body">
+      <span class="svc-anchor" id="svc-casting" style="--i:1"></span>
+      <article class="svc-card" style="--i:1">
+        <div class="svc-media svc-media--dark"><img src="images/projects/casting/guillotine-valve-2.webp?v=6b9de066" alt="Temperature simulation of a steel valve casting with its risers" width="1136" height="934" loading="lazy" decoding="async"></div>
+        <div class="svc-body">
           <h3>Casting Simulation &amp; Process Engineering</h3>
           <p>We design and optimise casting processes by simulating mould filling, solidification and thermal stress, so defects are found and fixed before the first pour.</p>
+          <ul class="svc-tags"><li>Mould filling</li><li>Solidification</li><li>Thermal stress</li><li>Process optimisation</li></ul>
           <a class="text-link" href="services/design-simulation.html">Casting simulation services</a>
         </div>
       </article>
-      <article class="service">
-        <div class="service-media service-media--top"><img src="images/hero/ai-platform-home-mobile.webp?v=78a1618f" alt="Our AI steel identification platform" width="760" height="566" loading="lazy" decoding="async"></div>
-        <div class="service-body">
+      <span class="svc-anchor" id="svc-software" style="--i:2"></span>
+      <article class="svc-card" style="--i:2">
+        <div class="svc-media svc-media--dark svc-media--ai"><img src="images/hero/ai-software-banner.webp?v=469f7e6d" alt="Our AI steel identification platform, with its start screen and a ranked list of matching steel grades" width="2400" height="620" loading="lazy" decoding="async"></div>
+        <div class="svc-body">
           <h3>AI &amp; Custom Engineering Software Development</h3>
           <p>AI-based platforms for steel identification and casting simulation, and engineering software developed around the needs of industrial users.</p>
+          <ul class="svc-tags"><li>Steel identification</li><li>AI casting simulation</li><li>Custom engineering software</li></ul>
           <a class="text-link" href="services/smart-engineering-solutions.html">AI and software development</a>
         </div>
       </article>
-      <article class="service">
-        <div class="service-media service-media--dark"><img src="images/services/decentralised-computing.webp?v=9465f19f" alt="Illustration of a decentralised network of computing nodes and servers" width="1600" height="900" loading="lazy" decoding="async"></div>
-        <div class="service-body">
+      <span class="svc-anchor" id="svc-computing" style="--i:3"></span>
+      <article class="svc-card" style="--i:3">
+        <div class="svc-media svc-media--dark"><img src="images/services/decentralised-computing.webp?v=9465f19f" alt="Illustration of a decentralised network of computing nodes and servers" width="1600" height="900" loading="lazy" decoding="async"></div>
+        <div class="svc-body">
           <h3>Decentralised Computing &amp; Data Centre Technologies</h3>
           <p>Decentralised data storage, resilient high-availability infrastructure, edge and AI computing, and secure network architecture.</p>
+          <ul class="svc-tags"><li>Decentralised storage</li><li>High-availability infrastructure</li><li>Edge &amp; AI computing</li><li>Secure networks</li></ul>
           <a class="text-link" href="services/decentralised-computing.html">Decentralised computing services</a>
         </div>
       </article>
-      <article class="service">
-        <div class="service-media"><img src="images/services/nickel-foam-ring.webp?v=81495058" alt="Ring-shaped open-cell nickel foam component" width="740" height="446" loading="lazy" decoding="async"></div>
-        <div class="service-body">
+      <span class="svc-anchor" id="svc-foams" style="--i:4"></span>
+      <article class="svc-card" style="--i:4">
+        <div class="svc-media"><img src="images/services/nickel-foam-ring.webp?v=81495058" alt="Ring-shaped open-cell nickel foam component" width="740" height="446" loading="lazy" decoding="async"></div>
+        <div class="svc-body">
           <h3>Advanced Materials &amp; Custom Metal Foam Solutions</h3>
           <p>Our patented process produces open-cell nickel and copper foams in almost any shape and size, with porosity controlled to suit the application, from silencers to heat exchange and filtration.</p>
+          <ul class="svc-tags"><li>Open-cell nickel &amp; copper</li><li>Controlled porosity</li><li>Silencers</li><li>Heat exchange &amp; filtration</li></ul>
           <a class="text-link" href="services/metal-foams.html">Metal foam solutions</a>
         </div>
       </article>
@@ -581,7 +601,7 @@
   </div>
 </footer>
 <script src="assets/js/site.js?v=08f773ddb4" defer></script>
-<script src="assets/js/engineering.js?v=5df1f5fdb9" defer></script>
+<script src="assets/js/engineering.js?v=8e76b5953a" defer></script>
 <div class="preview-badge" role="note">Design preview for review &middot; not the live site</div>
 <style>.preview-badge{position:fixed;left:12px;bottom:12px;z-index:9999;padding:7px 12px;border-radius:999px;background:rgba(22,32,43,.92);color:#fff;font:600 12px/1.2 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}</style>
 <script>document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='contactForm')return;e.preventDefault();e.stopImmediatePropagation();var s=document.getElementById('form-status');if(s){s.textContent='The contact form is switched off in this preview. On the live site this sends your message to Metalist Expert.';s.className='form-status is-error';}},true);</script>
