@@ -345,6 +345,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 }
 @media (max-width: 40rem) and (max-height: 47rem) { .app-stage { display: none; } }
 
+/* ---------- About (home) ---------- */
+.about-intro h2 { margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.about-intro-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2.5rem, 1rem + 5vw, 7rem); align-items: center; }
+.about-intro-text { max-width: 46rem; }
+.about-intro-text .lead { color: var(--ink); margin-bottom: 1em; }
+.about-intro-text p { color: var(--slate); }
+.about-intro-text p:last-child { margin-bottom: 0; }
+.about-belief { margin: 0 0 1.25rem; padding-left: 1.5rem; border-left: 4px solid var(--heat); font: 600 clamp(1.3125rem, 1.1rem + .8vw, 1.875rem)/1.4 var(--font-display); color: var(--ink); letter-spacing: -.01em; }
+@media (max-width: 52rem) { .about-intro-grid { grid-template-columns: 1fr; } }
+
 /* ---------- Services (home) ---------- */
 .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 1rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 3rem); }
 .service { display: flex; flex-direction: column; }
