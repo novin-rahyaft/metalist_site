@@ -23,7 +23,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/montserrat-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=ae3f40c3cd">
+<link rel="stylesheet" href="assets/css/site.css?v=4682e0125a">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Metalist Expert Ltd","alternateName":"Metalist","url":"https://metalistexpert.com/","logo":"https://metalistexpert.com/images/brand/metalist-logo.png","email":"info@metalistexpert.com","telephone":"+44 7474 546952","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"},"identifier":{"@type":"PropertyValue","propertyID":"Companies House company number","value":"16499644"},"sameAs":["https://www.linkedin.com/company/108234867/"],"knowsAbout":["Materials engineering","Metallurgy","Failure analysis","Remaining life assessment","Casting simulation","Open-cell metal foams","Artificial intelligence in engineering"]}</script>
 </head>
 <body class="has-hero home">
@@ -269,71 +269,88 @@
 </section>
 
 <section class="section section--steel achievements" id="achievements" aria-labelledby="pa-title">
-  <div class="wrap" data-pa>
+  <div class="wrap">
     <div class="section-head">
       <h2 id="pa-title">Projects &amp; Achievements</h2>
       <p class="lead">Our projects combine engineering expertise, advanced materials, computational technologies and artificial intelligence to develop innovative solutions for complex industrial challenges.</p>
     </div>
-    <div class="pa-track">
-      <div class="pa-rail" aria-hidden="true"><span class="pa-rail-fill"></span><span class="pa-marker"></span></div>
-      <ol class="pa-stages" aria-label="Development stage: select one to highlight its projects">
-        <li><button class="pa-stage" type="button" data-stage="0" aria-pressed="false"><span class="pa-stage-dot"></span><span class="pa-stage-name">Under development</span><span class="pa-stage-count">2 projects</span></button></li>
-        <li><button class="pa-stage" type="button" data-stage="1" aria-pressed="false"><span class="pa-stage-dot"></span><span class="pa-stage-name">Open for pilot collaboration</span><span class="pa-stage-count">1 project</span></button></li>
-        <li><button class="pa-stage" type="button" data-stage="2" aria-pressed="false"><span class="pa-stage-dot"></span><span class="pa-stage-name">Pilot validated</span><span class="pa-stage-count">1 project</span></button></li>
-        <li><button class="pa-stage" type="button" data-stage="3" aria-pressed="false"><span class="pa-stage-dot"></span><span class="pa-stage-name">Products &amp; custom solutions</span><span class="pa-stage-count">1 project</span></button></li>
-        <li><button class="pa-stage" type="button" data-stage="4" aria-pressed="false"><span class="pa-stage-dot"></span><span class="pa-stage-name">Established technology</span><span class="pa-stage-count">1 project</span></button></li>
+    <div class="pm-chart" data-pm>
+      <ol class="pm-steps">
+        <li class="pm-step pa-item" data-stage="0" style="--s:0">
+          <a class="pm-card" href="projects.html#ai-materials">
+            <span class="pm-media pm-media--light pm-media--left"><img src="images/hero/ai-platform-results.webp?v=202b75c3" alt="Ranked list of matching steel grades in our AI materials platform" width="800" height="390" loading="lazy" decoding="async"></span>
+            <span class="pm-body">
+              <h3>AI-Powered Materials Identification &amp; Standard Selection</h3>
+              <p class="pm-desc">An AI platform that identifies and selects material standards from chemical composition, mechanical properties and application data.</p>
+              <span class="pa-status"><span class="pa-dot"></span>Under Development</span>
+            </span>
+          </a>
+          <span class="pm-stem" aria-hidden="true"></span>
+        </li>
+        <li class="pm-step pa-item" data-stage="0" style="--s:0">
+          <a class="pm-card" href="projects.html#ai-casting">
+            <span class="pm-media"><img src="images/projects/casting/aluminium-wheel-2.webp?v=4bc91d27" alt="Solidification simulation of an aluminium wheel casting" width="700" height="639" loading="lazy" decoding="async"></span>
+            <span class="pm-body">
+              <h3>AI-Enhanced High-Speed Casting Simulation</h3>
+              <p class="pm-desc">Intelligent process modelling and high-performance computing to speed up casting simulation and optimise processes.</p>
+              <span class="pa-status"><span class="pa-dot"></span>Under Development</span>
+            </span>
+          </a>
+          <span class="pm-stem" aria-hidden="true"></span>
+        </li>
+        <li class="pm-step pa-item" data-stage="1" style="--s:1">
+          <a class="pm-card" href="projects.html#rpb-gas-sweetening">
+            <span class="pm-media pm-media--light"><img src="images/projects/foam/cylindrical-foam-shells.webp?v=b092759f" alt="Cylindrical open-cell nickel foam shells" width="996" height="747" loading="lazy" decoding="async"></span>
+            <span class="pm-body">
+              <h3>RPB Technology for Energy-Efficient Sour Gas Sweetening</h3>
+              <p class="pm-desc">Nickel foam structures for rotating packed beds: better H₂S removal, lower energy use and more compact towers.</p>
+              <span class="pa-status"><span class="pa-dot"></span>Open for Industrial Pilot Collaboration</span>
+            </span>
+          </a>
+          <span class="pm-stem" aria-hidden="true"></span>
+        </li>
+        <li class="pm-step pa-item" data-stage="2" style="--s:2">
+          <a class="pm-card" href="projects.html#decentralised-computing">
+            <span class="pm-media"><img src="images/services/decentralised-computing.webp?v=9465f19f" alt="Illustration of a decentralised network of computing nodes and servers" width="1600" height="900" loading="lazy" decoding="async"></span>
+            <span class="pm-body">
+              <h3>Decentralised Computing Architecture</h3>
+              <p class="pm-desc">A secure, resilient and scalable architecture that lets distributed computing resources work as one network across multiple locations.</p>
+              <span class="pa-status"><span class="pa-dot"></span>Internal Pilot Validated</span>
+            </span>
+          </a>
+          <span class="pm-stem" aria-hidden="true"></span>
+        </li>
+        <li class="pm-step pa-item" data-stage="3" style="--s:3">
+          <a class="pm-card" href="projects.html#metal-foam-components">
+            <span class="pm-media pm-media--light"><img src="images/projects/foam/silencer-range.webp?v=96a04fb1" alt="Nickel foam silencer elements in several sizes" width="1280" height="525" loading="lazy" decoding="async"></span>
+            <span class="pm-body">
+              <h3>Advanced Metal Foam Components</h3>
+              <p class="pm-desc">Engineered nickel and copper open-cell foam components, from industrial silencer elements to custom designs.</p>
+              <span class="pa-status"><span class="pa-dot"></span>Developed Products &amp; Custom Solutions</span>
+            </span>
+          </a>
+          <span class="pm-stem" aria-hidden="true"></span>
+        </li>
+        <li class="pm-step pa-item" data-stage="4" style="--s:4">
+          <a class="pm-card" href="projects.html#sutcast">
+            <span class="pm-media"><img src="images/projects/casting/steel-yoke-3.webp?v=f8f18940" alt="Simulation of a steel yoke casting with chills" width="957" height="398" loading="lazy" decoding="async"></span>
+            <span class="pm-body">
+              <h3>SUTCAST – Casting Simulation Technology</h3>
+              <p class="pm-desc">Fluid flow and solidification modelling for castings, applied industrially in international markets.</p>
+              <span class="pa-status"><span class="pa-dot"></span>Established Technology</span>
+            </span>
+          </a>
+          <span class="pm-stem" aria-hidden="true"></span>
+        </li>
       </ol>
+      <div class="pm-axis" role="group" aria-label="Development stage: select one to highlight its projects">
+        <button class="pm-seg" type="button" data-stage="0" aria-pressed="false" style="grid-column: span 2">Under development</button>
+        <button class="pm-seg" type="button" data-stage="1" aria-pressed="false">Open for pilot collaboration</button>
+        <button class="pm-seg" type="button" data-stage="2" aria-pressed="false">Pilot validated</button>
+        <button class="pm-seg" type="button" data-stage="3" aria-pressed="false">Products &amp; custom solutions</button>
+        <button class="pm-seg" type="button" data-stage="4" aria-pressed="false">Established technology</button>
+      </div>
     </div>
-    <ul class="pa-grid">
-      <li class="pa-card pa-item" data-stage="2">
-        <a href="projects.html#decentralised-computing">
-          <span class="pa-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>
-          <h3>Decentralised Computing Architecture</h3>
-          <p>A secure, resilient and scalable architecture that lets distributed computing resources work as one network across multiple locations.</p>
-          <span class="pa-status"><span class="pa-dot"></span>Internal Pilot Validated</span>
-        </a>
-      </li>
-      <li class="pa-card pa-item" data-stage="4">
-        <a href="projects.html#sutcast">
-          <span class="pa-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <h3>SUTCAST – Casting Simulation Technology</h3>
-          <p>Fluid flow and solidification modelling for castings, applied industrially in international markets.</p>
-          <span class="pa-status"><span class="pa-dot"></span>Established Technology</span>
-        </a>
-      </li>
-      <li class="pa-card pa-item" data-stage="0">
-        <a href="projects.html#ai-materials">
-          <span class="pa-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
-          <h3>AI-Powered Materials Identification &amp; Standard Selection</h3>
-          <p>An AI platform that identifies and selects material standards from chemical composition, mechanical properties and application data.</p>
-          <span class="pa-status"><span class="pa-dot"></span>Under Development</span>
-        </a>
-      </li>
-      <li class="pa-card pa-item" data-stage="0">
-        <a href="projects.html#ai-casting">
-          <span class="pa-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
-          <h3>AI-Enhanced High-Speed Casting Simulation</h3>
-          <p>Intelligent process modelling and high-performance computing to speed up casting simulation and optimise processes.</p>
-          <span class="pa-status"><span class="pa-dot"></span>Under Development</span>
-        </a>
-      </li>
-      <li class="pa-card pa-item" data-stage="3">
-        <a href="projects.html#metal-foam-components">
-          <span class="pa-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
-          <h3>Advanced Metal Foam Components</h3>
-          <p>Engineered nickel and copper open-cell foam components, from industrial silencer elements to custom designs.</p>
-          <span class="pa-status"><span class="pa-dot"></span>Developed Products &amp; Custom Solutions</span>
-        </a>
-      </li>
-      <li class="pa-card pa-item" data-stage="1">
-        <a href="projects.html#rpb-gas-sweetening">
-          <span class="pa-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>
-          <h3>RPB Technology for Energy-Efficient Sour Gas Sweetening</h3>
-          <p>Nickel foam structures for rotating packed beds: better H₂S removal, lower energy use and more compact towers.</p>
-          <span class="pa-status"><span class="pa-dot"></span>Open for Industrial Pilot Collaboration</span>
-        </a>
-      </li>
-    </ul>
     <p class="pa-more"><a class="btn btn--secondary" href="projects.html">All projects &amp; achievements</a></p>
   </div>
 </section>
@@ -601,6 +618,6 @@
   </div>
 </footer>
 <script src="assets/js/site.js?v=08f773ddb4" defer></script>
-<script src="assets/js/engineering.js?v=8e76b5953a" defer></script>
+<script src="assets/js/engineering.js?v=8f0e250456" defer></script>
 </body>
 </html>

@@ -687,6 +687,39 @@
     onVisible(root, function (v) { if (v) root.classList.add('is-in'); });
   }
 
+  /* ------------------------------------------------------------------ Project maturity chart (home)
+     Pointing at a stage on the axis highlights its projects; selecting it keeps them
+     highlighted. Pointing at a project marks its stage. The stems rise on first view. */
+  function Maturity(root) {
+    var segs = Array.prototype.slice.call(root.querySelectorAll('.pm-seg'));
+    var steps = Array.prototype.slice.call(root.querySelectorAll('.pm-step'));
+    var picked = -1;
+    function show(s) {
+      root.classList.toggle('is-filtered', s >= 0);
+      steps.forEach(function (it) { it.classList.toggle('is-match', +it.dataset.stage === s); });
+    }
+    function hot(s) { segs.forEach(function (b) { b.classList.toggle('is-hot', +b.dataset.stage === s); }); }
+    segs.forEach(function (b) {
+      var s = +b.dataset.stage;
+      b.addEventListener('click', function () {
+        picked = picked === s ? -1 : s;
+        segs.forEach(function (x) { x.setAttribute('aria-pressed', +x.dataset.stage === picked ? 'true' : 'false'); });
+        show(picked);
+      });
+      b.addEventListener('mouseenter', function () { show(s); });
+      b.addEventListener('mouseleave', function () { show(picked); });
+    });
+    steps.forEach(function (it) {
+      var s = +it.dataset.stage;
+      it.addEventListener('mouseenter', function () { hot(s); });
+      it.addEventListener('focusin', function () { hot(s); });
+      it.addEventListener('mouseleave', function () { hot(-1); });
+      it.addEventListener('focusout', function () { hot(-1); });
+    });
+    root.classList.add('is-ready');
+    onVisible(root, function (v) { if (v) root.classList.add('is-in'); });
+  }
+
   /* ------------------------------------------------------------------ Products
      Two panels side by side; the one the visitor points at or selects opens wide. */
   function Products(root) {
@@ -844,6 +877,7 @@
   document.querySelectorAll('.noise-canvas').forEach(function (c) { NoiseDemo(c); });
   document.querySelectorAll('[data-why]').forEach(function (r) { Why(r); });
   document.querySelectorAll('[data-pa]').forEach(function (r) { Achievements(r); });
+  document.querySelectorAll('[data-pm]').forEach(function (r) { Maturity(r); });
   document.querySelectorAll('[data-prod]').forEach(function (r) { Products(r); });
   document.querySelectorAll('[data-wt]').forEach(function (r) { WorkTogether(r); });
   document.querySelectorAll('[data-contact]').forEach(function (r) { Contact(r); });
