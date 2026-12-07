@@ -740,42 +740,22 @@
   }
 
   /* ------------------------------------------------------------------ Work together
-     Builds a one-line enquiry from the visitor's choices; Contact Us carries it
-     into the message field of the contact form. */
+     Each picture tile names a way of working with us; choosing one opens the
+     contact form with that line already in the message. */
   function WorkTogether(root) {
-    var whoEl = root.querySelector('[data-wt-who]'), needsEl = root.querySelector('[data-wt-needs]');
-    var go = root.querySelector('[data-wt-go]');
     var lastAuto = '';
-    function list(a) {
-      if (a.length < 2) return a.join('');
-      return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-    }
-    function set(el, text) {
-      if (el.textContent === text) return;
-      el.textContent = text;
-      el.classList.remove('is-changed'); void el.offsetWidth; el.classList.add('is-changed');
-    }
-    function sentence() {
-      return root.querySelector('.wt-sentence').textContent.replace(/\s+/g, ' ').trim();
-    }
-    function update() {
-      var who = root.querySelector('input[name="wt-who"]:checked');
-      var needs = Array.prototype.map.call(root.querySelectorAll('input[name="wt-need"]:checked'), function (i) { return i.value; });
-      set(whoEl, who ? who.value : 'a business');
-      set(needsEl, needs.length ? list(needs) : 'the right collaboration on our next project');
-    }
-    root.addEventListener('change', update);
-    root.addEventListener('submit', function (e) { e.preventDefault(); });
-    if (go) go.addEventListener('click', function () {
-      var msg = document.getElementById('message');
-      if (!msg) return;
-      var line = sentence(), cur = msg.value;
-      if (!cur.trim() || cur === lastAuto) msg.value = line + '\n\n';
-      else if (lastAuto && cur.indexOf(lastAuto.trim()) === 0) msg.value = line + cur.slice(lastAuto.trim().length);
-      else if (cur.indexOf(line) === -1) msg.value = line + '\n\n' + cur;
-      lastAuto = line + '\n\n';
-      msg.classList.remove('is-prefilled'); void msg.offsetWidth; msg.classList.add('is-prefilled');
-      setTimeout(function () { var n = document.getElementById('name'); if (n) n.focus({ preventScroll: true }); }, 700);
+    root.querySelectorAll('[data-topic]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var msg = document.getElementById('message');
+        if (!msg) return;
+        var line = 'We are interested in ' + a.getAttribute('data-topic') + '.', cur = msg.value;
+        if (!cur.trim() || cur === lastAuto) msg.value = line + '\n\n';
+        else if (lastAuto && cur.indexOf(lastAuto.trim()) === 0) msg.value = line + cur.slice(lastAuto.trim().length);
+        else if (cur.indexOf(line) === -1) msg.value = line + '\n\n' + cur;
+        lastAuto = line + '\n\n';
+        msg.classList.remove('is-prefilled'); void msg.offsetWidth; msg.classList.add('is-prefilled');
+        setTimeout(function () { var n = document.getElementById('name'); if (n) n.focus({ preventScroll: true }); }, 700);
+      });
     });
   }
 
