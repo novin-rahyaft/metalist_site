@@ -667,7 +667,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .prod-panel--whole .prod-img { left: auto; right: 0; width: auto; max-width: 100%; height: 100%; object-fit: contain; object-position: right center; transform: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); }
 .prod-panel--whole:not(.is-active) .prod-img { -webkit-mask-image: none; mask-image: none; }
 .prod-panel--whole.is-active .prod-shade { background: linear-gradient(90deg, rgba(6,10,15,.9) 0%, rgba(6,10,15,.74) 45%, rgba(6,10,15,.3) 66%, rgba(6,10,15,0) 80%); }
-.prod-panel--whole .prod-body { width: max(38rem, calc(100% - var(--ph) * 1.2)); }
+/* --ar is the photo's width-to-height ratio; the text keeps clear of the photo where the panel is wide enough */
+.prod-panel--whole .prod-body { width: max(var(--tw, 38rem), calc(100% - var(--ph) * var(--ar, 1.34) * .9)); }
 .prod-kicker { display: inline-block; font: 600 .75rem/1 var(--font-body); color: var(--ember); padding: .35rem .6rem; border: 1px solid rgba(244,169,29,.45); border-radius: 999px; background: rgba(6,10,15,.4); }
 .prod-tab { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .6rem 1rem; padding: clamp(.9rem, .7rem + .7vw, 1.4rem); border: 0; background: none; color: #fff; font: inherit; text-align: left; cursor: pointer; transition: opacity .35s; }
 .prod-tab .prod-kicker { grid-column: 1 / -1; justify-self: start; }
