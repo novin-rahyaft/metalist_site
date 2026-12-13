@@ -561,6 +561,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 .svc-body p { color: var(--slate); font-size: .9375rem; line-height: 1.55; margin: 0 0 .75rem; max-width: 44rem; }
 .svc-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .9rem; padding: 0; }
 .svc-tags li { margin: 0; padding: .22rem .6rem; font-size: .75rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; }
+/* longer points read as a compact two-column checklist rather than pills */
+.svc-tags--points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1.25rem; width: 100%; max-width: 44rem; }
+.svc-tags--points li { position: relative; padding: 0 0 0 1.35rem; background: none; border: 0; border-radius: 0; font-size: .8125rem; line-height: 1.4; }
+.svc-tags--points li::before { content: ""; position: absolute; left: 0; top: .2em; width: .95rem; height: .95rem; border-radius: 50%; background: var(--heat) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 75% no-repeat; }
 .svc-body .text-link { font-size: .9375rem; }
 @media (max-width: 62rem) {
   .svc-layout { grid-template-columns: 1fr; }
@@ -572,6 +576,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
   .svc-card.is-behind::after { opacity: 0; }
 }
 @media (max-width: 40rem) {
+  .svc-tags--points { grid-template-columns: 1fr; }
   .svc-card { grid-template-columns: 1fr; min-height: 0; }
   .svc-media { aspect-ratio: 16 / 9; }
 }
